@@ -1,0 +1,1313 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Dynamics 365 في القلب — خريطة Microsoft 365 وPower Platform | شادي عامر</title>
+<meta name="description" content="خريطة تفاعلية ثنائية اللغة: Dynamics 365 في قلب العمليات، وحوله طبقة الأساس المشترك وأدوات Power Platform وCopilot Studio وClaude AI وتطبيقات Microsoft 365، وفوائد الربط بينها. A bilingual interactive map with Dynamics 365 at the heart of operations, surrounded by the shared foundation, Power Platform, Copilot Studio, Claude AI and Microsoft 365. By Shady Amer.">
+<!-- Single self-contained file: no external fonts, images, or scripts, so it
+     works fully offline and wherever it is opened (e.g. GitHub Pages or a
+     downloaded copy). Open with #ar for Arabic or #en for English. The
+     language toggle also works without JavaScript (CSS-only static copy in
+     both languages); the interactive map and scenarios need a real browser. -->
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root{
+    --bg:#edf1f8; --surface:#ffffff; --surface2:#f5f8fd; --ink:#12233f; --muted:#54657f;
+    --line:#d7e0ee; --navy:#0d2a54; --navy2:#15407c; --gold:#f2b01e;
+    --good:#0e7c5b; --good-bg:#e2f4ec; --bad:#b3402e; --bad-bg:#fbe9e4;
+    --warn-bg:#fdf3d7; --warn-ink:#7a5a06;
+    --shadow:0 10px 30px rgba(13,42,84,.10); --shadow-lg:0 24px 54px rgba(13,42,84,.18);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a1220; --surface:#121e33; --surface2:#16253f; --ink:#e8eff9; --muted:#9db0ca;
+      --line:#26395a; --navy:#0b1c38; --navy2:#1a4484;
+      --good:#3ecf9b; --good-bg:#0e2e24; --bad:#ff9a85; --bad-bg:#3a1d16;
+      --warn-bg:#38300f; --warn-ink:#f2cf6b;
+      --shadow:0 10px 30px rgba(0,0,0,.35); --shadow-lg:0 24px 54px rgba(0,0,0,.5);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink); line-height:1.75;
+    background:
+      radial-gradient(920px 500px at 88% -140px, rgba(37,99,235,.15), transparent 60%),
+      radial-gradient(780px 440px at 6% 300px, rgba(116,39,116,.12), transparent 60%),
+      radial-gradient(700px 420px at 60% 115%, rgba(242,176,30,.10), transparent 60%),
+      var(--bg);
+    font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,-apple-system,"Noto Sans Arabic","Helvetica Neue",Arial,sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .wrap{max-width:1240px;margin:0 auto;padding:0 18px 70px}
+  body:has(#lang-en:checked) .wrap{direction:ltr}
+  .only-en{display:none}
+  body:has(#lang-en:checked) .only-en{display:revert}
+  body:has(#lang-en:checked) .only-ar{display:none}
+  button{font-family:inherit;cursor:pointer;min-height:2.75rem;color:inherit}
+  .ltr{direction:ltr;unicode-bidi:isolate}
+
+  /* ---------- Header ---------- */
+  header.hero{padding:34px 0 6px;text-align:center;position:relative}
+  .brand{display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:#fff;
+    border-radius:999px;padding:7px 20px 7px 14px;font-weight:700;box-shadow:var(--shadow)}
+  body:has(#lang-en:checked) .brand{padding:7px 14px 7px 20px}
+  .brand .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--gold),#e07b1f);
+    display:grid;place-items:center;color:#23160a;font-size:.95rem;font-weight:800}
+  .brand small{font-weight:500;opacity:.85}
+  h1{font-size:clamp(1.85rem,5vw,3.1rem);line-height:1.35;margin:20px 0 4px;font-weight:800}
+  h1 .hl{color:var(--navy2)}
+  @media (prefers-color-scheme: dark){ h1 .hl{color:#7db1ff} }
+  .tagline{font-size:clamp(1.05rem,2.6vw,1.3rem);font-weight:700;color:var(--muted);margin:0 0 8px}
+  .sub{max-width:820px;margin:0 auto;color:var(--muted);font-size:clamp(.98rem,2.3vw,1.1rem)}
+  .sub b{color:var(--ink)}
+  .langtoggle{display:inline-flex;background:var(--surface);border:1px solid var(--line);
+    border-radius:999px;padding:4px;margin-top:20px;box-shadow:var(--shadow)}
+  .langtoggle label{position:relative;padding:7px 22px;border-radius:999px;font-weight:700;cursor:pointer;
+    color:var(--muted);min-height:2.75rem;display:inline-flex;align-items:center}
+  .langtoggle input{position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer;appearance:none;-webkit-appearance:none;background:transparent;border:0;border-radius:999px}
+  .langtoggle label:has(input:checked){background:var(--navy);color:#fff}
+  .langtoggle label:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+  .hint{color:var(--muted);font-size:.92rem;margin-top:10px}
+
+  /* ---------- Sections ---------- */
+  section{margin-top:44px}
+  .sec-head{text-align:center;max-width:820px;margin:0 auto 20px}
+  .sec-head h2{font-size:clamp(1.45rem,3.6vw,2.05rem);margin:0 0 4px;font-weight:800}
+  .sec-head p{color:var(--muted);margin:0}
+
+  /* ---------- Building analogy ---------- */
+  .building{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:14px}
+  .role-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px;box-shadow:var(--shadow);text-align:start}
+  .role-card .tile{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+    color:#fff;font-weight:800;font-size:1.05rem;margin-bottom:10px}
+  .role-card h3{margin:0 0 2px;font-size:1.02rem}
+  .role-card .job{font-weight:800;color:var(--navy2);font-size:.98rem}
+  @media (prefers-color-scheme: dark){ .role-card .job{color:#7db1ff} }
+  .role-card p{margin:4px 0 0;color:var(--muted);font-size:.93rem;line-height:1.65}
+
+  /* ---------- Map ---------- */
+  .map-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.75fr);gap:20px;align-items:start}
+  @media (max-width:920px){ .map-grid{grid-template-columns:1fr} }
+  .map-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;
+    box-shadow:var(--shadow);padding:14px}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:2px 0 6px}
+  .filters button{border:1px solid var(--line);background:var(--surface2);border-radius:999px;
+    padding:6px 16px;font-weight:700;font-size:.9rem;color:var(--muted)}
+  .filters button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .map{position:relative;width:100%;aspect-ratio:1/1;container-type:inline-size}
+  .map svg{position:absolute;inset:0;width:100%;height:100%}
+  .map .ring-circle{fill:none;stroke:var(--line);stroke-width:.35;stroke-dasharray:1.6 1.6}
+  .map .link-line{stroke-width:.4;opacity:.28;transition:opacity .25s}
+  .map .link-line.hot{opacity:.95;stroke-width:.7}
+  .map .link-line.cold{opacity:.05}
+  .node{position:absolute;transform:translate(-50%,-50%);border:none;background:transparent;
+    padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;z-index:2;
+    min-width:44px;min-height:44px;transition:opacity .25s, filter .25s}
+  .node .chip{display:flex;align-items:center;gap:.45em;background:var(--surface);
+    border:2px solid var(--c,#888);border-radius:999px;padding:.32em .8em .32em .45em;
+    box-shadow:0 6px 18px rgba(13,42,84,.16);font-weight:800;white-space:nowrap;line-height:1.25}
+  body:has(#lang-en:checked) .node .chip{padding:.32em .45em .32em .8em}
+  .node .dot{min-width:1.55em;height:1.55em;padding:0 .32em;border-radius:999px;background:var(--c,#888);color:#fff;
+    display:grid;place-items:center;font-size:.82em;font-weight:800;flex:none}
+  .node .lbl{font-size:1em}
+  .node.engine{font-size:2.15cqw;z-index:3}
+  .node.app{font-size:1.85cqw}
+  .node.app .chip{border-width:1.5px;padding:.26em .65em .26em .4em}
+  body:has(#lang-en:checked) .node.app .chip{padding:.26em .4em .26em .65em}
+  .node.core{z-index:5;font-size:2.45cqw}
+  .node.core .chip{flex-direction:column;gap:.15em;border-radius:22px;padding:.85em 1.05em;
+    background:linear-gradient(150deg,var(--navy),var(--navy2));color:#fff;border-color:var(--gold);
+    text-align:center;white-space:normal;max-width:26cqw}
+  .node.core .dot{background:var(--gold);color:#23160a;min-width:2em;height:2em;padding:0 .55em;border-radius:999px;font-size:1em;letter-spacing:.02em}
+  .node.core .core-sub{font-size:.62em;font-weight:600;opacity:.88;line-height:1.5}
+  .node:hover .chip,.node:focus-visible .chip{transform:scale(1.06)}
+  .node .chip{transition:transform .18s}
+  .node.selected .chip{outline:3px solid var(--gold);outline-offset:2px}
+  .node.linked .chip{box-shadow:0 0 0 3px color-mix(in srgb, var(--c) 45%, transparent),0 8px 20px rgba(13,42,84,.2)}
+  .node.dim{opacity:.32;filter:saturate(.4)}
+  .ring-tag{position:absolute;transform:translate(-50%,-50%);background:var(--surface2);
+    border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:1px 12px;
+    font-size:12px;font-weight:700;z-index:1;white-space:nowrap}
+  .map .foundation-ring{fill:none;stroke:var(--gold);stroke-width:.5;stroke-dasharray:2.2 1.6;opacity:.9}
+  .foundation-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;width:100%;
+    margin-top:10px;background:var(--surface2);border:1.5px dashed var(--gold);border-radius:999px;
+    padding:8px 18px;font-weight:700;color:var(--muted);font-size:.92rem;text-align:center}
+  .foundation-bar b{color:var(--ink)}
+  .foundation-bar.selected{outline:3px solid var(--gold);outline-offset:2px;color:var(--ink)}
+
+  /* ---------- Detail panel ---------- */
+  .detail{background:var(--surface);border:1px solid var(--line);border-radius:24px;
+    box-shadow:var(--shadow);padding:22px;position:sticky;top:16px}
+  @media (max-width:920px){ .detail{position:static} }
+  .detail .d-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+  .detail .d-tile{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;
+    color:#fff;font-weight:800;font-size:1.25rem;flex:none}
+  .detail h3{margin:0;font-size:1.35rem;line-height:1.4}
+  .detail .cat{display:inline-block;font-size:.8rem;font-weight:800;border-radius:999px;
+    padding:1px 12px;background:var(--surface2);border:1px solid var(--line);color:var(--muted)}
+  .detail .d-role{font-weight:800;color:var(--navy2);margin:8px 0 2px}
+  @media (prefers-color-scheme: dark){ .detail .d-role{color:#7db1ff} }
+  .detail p{margin:6px 0;color:var(--ink)}
+  .detail .d-label{font-size:.85rem;font-weight:800;color:var(--muted);margin:16px 0 6px}
+  .detail .example{background:var(--surface2);border:1px solid var(--line);border-radius:14px;
+    padding:12px 16px;font-size:.96rem}
+  .detail .benefit{background:var(--good-bg);border-radius:14px;padding:12px 16px;font-size:.96rem}
+  .detail .benefit b{color:var(--good)}
+  .conn-chips{display:flex;flex-wrap:wrap;gap:7px}
+  .conn-chips button{border:1.5px solid var(--c,#888);background:var(--surface);border-radius:999px;
+    padding:4px 14px;font-weight:700;font-size:.88rem;display:inline-flex;align-items:center;gap:7px}
+  .conn-chips button i{width:9px;height:9px;border-radius:50%;background:var(--c,#888);display:inline-block}
+
+  /* ---------- Scenarios: picker sits directly above the map ---------- */
+  .sc-picker{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;
+    border:1.5px solid var(--gold);border-radius:24px;padding:16px 20px;margin:0 0 16px;
+    box-shadow:var(--shadow);scroll-margin-top:12px}
+  .sc-picker-head{flex:0 1 300px;min-width:min(260px,100%)}
+  .sc-picker h3{margin:0;font-size:clamp(1.15rem,2.6vw,1.45rem);line-height:1.45;font-weight:800}
+  .sc-picker p{margin:2px 0 0;opacity:.88;font-size:.93rem;line-height:1.6}
+  .sc-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px}
+  .sc-picker .sc-tabs{flex:1 1 420px;margin:0;justify-content:flex-start}
+  .sc-tabs button{border:1px solid var(--line);background:var(--surface);border-radius:999px;
+    padding:8px 20px;font-weight:800;color:var(--muted);box-shadow:var(--shadow)}
+  .sc-tabs button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .sc-picker .sc-tabs button{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35);
+    color:#fff;box-shadow:none;padding:7px 16px;line-height:1.4;min-height:2.5rem}
+  .sc-picker .sc-tabs button[aria-pressed="true"]{background:var(--gold);color:#23160a;border-color:var(--gold)}
+  .sc-picker .sc-tabs button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  .sc-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;
+    box-shadow:var(--shadow);padding:24px}
+  .sc-card h3{margin:0 0 2px;font-size:1.3rem}
+  .sc-card .sc-sub{color:var(--muted);margin:0 0 18px}
+  .steps{list-style:none;margin:0;padding:0;position:relative}
+  .steps::before{content:"";position:absolute;top:14px;bottom:14px;inset-inline-start:21px;
+    width:3px;border-radius:3px;background:var(--line)}
+  .step{display:flex;gap:16px;padding:10px 8px;border-radius:16px;position:relative;
+    cursor:pointer;align-items:flex-start;text-align:start;width:100%;background:none;border:none}
+  .step .num{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;
+    background:var(--surface2);border:2px solid var(--line);font-weight:800;z-index:1;color:var(--muted)}
+  .step .s-body{padding-top:2px}
+  .step .tool-chip{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:.9rem;
+    border:1.5px solid var(--c,#888);border-radius:999px;padding:1px 13px;background:var(--surface)}
+  .step .tool-chip i{width:9px;height:9px;border-radius:50%;background:var(--c,#888)}
+  .step p{margin:5px 0 0;color:var(--muted);font-size:.97rem}
+  .step.active{background:var(--surface2)}
+  .step.active .num{background:var(--navy);border-color:var(--gold);color:#fff;transform:scale(1.12)}
+  .step.active p{color:var(--ink);font-weight:600}
+  .step.done .num{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+  .sc-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;flex-wrap:wrap}
+  .sc-controls .nav-btns{display:flex;gap:8px}
+  .btn{border:1px solid var(--line);background:var(--surface2);border-radius:999px;
+    padding:8px 22px;font-weight:800}
+  .btn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .btn:disabled{opacity:.4;cursor:default}
+  .dots{display:flex;gap:6px}
+  .dots i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
+  .dots i.on{background:var(--gold)}
+
+  /* ---------- Before / after ---------- */
+  .ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:760px){ .ba-grid{grid-template-columns:1fr} }
+  .ba-card{border-radius:24px;padding:22px;border:1px solid var(--line);box-shadow:var(--shadow)}
+  .ba-card.before{background:var(--bad-bg)}
+  .ba-card.after{background:var(--good-bg)}
+  .ba-card h3{margin:0 0 4px;font-size:1.2rem}
+  .ba-card .ba-time{font-weight:800;margin:0 0 14px}
+  .ba-card.before .ba-time{color:var(--bad)}
+  .ba-card.after .ba-time{color:var(--good)}
+  .ba-card ol{margin:0;padding-inline-start:22px}
+  .ba-card li{margin:9px 0}
+  .ba-note{text-align:center;color:var(--muted);font-size:.9rem;margin-top:12px}
+
+  /* ---------- Benefits & warnings ---------- */
+  .benefits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px}
+  .benefit-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;box-shadow:var(--shadow)}
+  .benefit-card .b-num{width:38px;height:38px;border-radius:12px;background:var(--navy);color:var(--gold);
+    display:grid;place-items:center;font-weight:800;margin-bottom:10px}
+  .benefit-card h3{margin:0 0 4px;font-size:1.08rem}
+  .benefit-card p{margin:0;color:var(--muted);font-size:.95rem}
+  .warnings{background:var(--warn-bg);border:1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+    border-radius:24px;padding:24px}
+  .warnings h2{margin:0 0 4px;font-size:clamp(1.3rem,3.2vw,1.7rem);color:var(--warn-ink)}
+  .warnings .w-sub{margin:0 0 16px;color:var(--warn-ink);opacity:.9}
+  .warnings ul{list-style:none;margin:0;padding:0;display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}
+  .warnings li{background:var(--surface);border-radius:16px;padding:16px 18px;border:1px solid var(--line)}
+  .warnings li b{display:block;margin-bottom:2px}
+  .warnings li span{color:var(--muted);font-size:.94rem}
+
+  footer{margin-top:52px;text-align:center;color:var(--muted)}
+  footer .f-brand{font-weight:800;color:var(--ink);font-size:1.05rem}
+  footer p{margin:4px 0;font-size:.92rem}
+
+  /* ---------- No-JS fallback ---------- */
+  .app{display:none}
+  .js .app{display:block}
+  .js .fallback{display:none}
+  .fallback{background:var(--surface);border:1px solid var(--line);border-radius:24px;
+    box-shadow:var(--shadow);padding:26px;margin-top:30px}
+  .fallback h2{margin:22px 0 6px;font-size:1.25rem}
+  .fallback h2:first-child{margin-top:0}
+  .fallback ul{margin:6px 0;padding-inline-start:22px}
+  .fallback li{margin:5px 0}
+  .fb-en{display:none;direction:ltr;text-align:left}
+  body:has(#lang-en:checked) .fb-en{display:block}
+  body:has(#lang-en:checked) .fb-ar{display:none}
+
+  /* ---------- Scenario walkthrough on the main map ---------- */
+  .map-card{scroll-margin-top:14px}
+  .map-banner{display:none;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+    background:var(--navy);color:#fff;border-radius:999px;padding:7px 18px;margin:2px 0 10px;
+    font-weight:700;font-size:.93rem;text-align:center}
+  .map-banner.on{display:flex}
+  .map-banner .mb-tool{background:var(--gold);color:#23160a;border-radius:999px;padding:0 14px;font-weight:800}
+  .node .sc-badge{position:absolute;top:-10px;inset-inline-end:-8px;min-width:22px;height:22px;
+    padding:0 5px;border-radius:999px;background:var(--gold);color:#23160a;font-size:12px;font-weight:800;
+    display:none;place-items:center;z-index:5;box-shadow:0 4px 10px rgba(13,42,84,.35);line-height:1}
+  .node.sc-current{z-index:6}
+  .node.sc-current .chip{transform:scale(1.2);outline:3px solid var(--gold);outline-offset:2px;
+    box-shadow:0 0 0 6px rgba(242,176,30,.35),0 14px 30px rgba(13,42,84,.35);position:relative}
+  .node.sc-current .sc-badge,.node.sc-done .sc-badge{display:grid}
+  .node.sc-done .chip{box-shadow:0 0 0 3px rgba(14,124,91,.45),0 8px 20px rgba(13,42,84,.22)}
+  .node.sc-upcoming{opacity:.5;filter:saturate(.55)}
+  .node.sc-dim{opacity:.15;filter:saturate(.15)}
+  .node.core.sc-current .chip{transform:scale(1.1)}
+  .foundation-bar.sc-dim{opacity:.45}
+  .map .foundation-ring.sc-active{stroke-width:.9;opacity:1}
+  .map .flow-line{fill:none;stroke-linecap:round;stroke-dasharray:2.2 1.5;
+    animation:flowdash 1s linear infinite;filter:drop-shadow(0 0 3px rgba(242,176,30,.95))}
+  @keyframes flowdash{to{stroke-dashoffset:-3.7}}
+  .sc-show-row{display:flex;justify-content:center;margin:-6px 0 16px}
+  .sc-bar{position:fixed;inset-inline:0;bottom:0;z-index:60;display:none;
+    padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+  .sc-bar.on{display:block}
+  body.sc-mode{padding-bottom:230px}
+  .sc-bar-inner{max-width:920px;margin:0 auto;background:var(--navy);color:#fff;border-radius:20px;
+    box-shadow:var(--shadow-lg);padding:12px 16px;border:1.5px solid var(--gold)}
+  .sc-bar-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .sc-bar-title{font-weight:800}
+  .sc-bar-tool{background:var(--gold);color:#23160a;border-radius:999px;padding:0 14px;font-weight:800;white-space:nowrap}
+  .sc-bar-count{opacity:.85;font-size:.9rem;white-space:nowrap}
+  .sc-bar-text{margin:4px 0 8px;font-size:.95rem;line-height:1.6;display:-webkit-box;
+    -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .sc-bar-btns{display:flex;gap:8px;flex-wrap:wrap}
+  .sc-bar-btns .btn{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35);padding:6px 18px}
+  .sc-bar-btns .btn.primary{background:var(--gold);color:#23160a;border-color:var(--gold)}
+  .sc-bar-btns .btn:disabled{opacity:.35}
+  .sc-bar-btns .spacer{flex:1}
+
+  @media (max-width:640px){
+    .wrap{padding:0 12px 60px}
+    .map-card{padding:10px}
+    .map{aspect-ratio:1/1.07}
+    .node.engine{font-size:max(2.15cqw,11.5px)}
+    .node.app{font-size:max(1.85cqw,10.5px)}
+    .node.core{font-size:max(2.45cqw,12.5px)}
+    .node.core .chip{max-width:34cqw;padding:.6em .7em}
+    .node .chip{gap:.35em}
+    .sc-card{padding:18px 14px}
+    .sc-picker{padding:12px;gap:8px;margin-bottom:12px}
+    .sc-picker-head{flex-basis:100%;text-align:center}
+    .sc-picker h3{font-size:1.08rem;line-height:1.4}
+    .sc-picker p{font-size:.86rem;line-height:1.5}
+    .sc-picker .sc-tabs{flex-basis:100%;justify-content:center;gap:6px}
+    .sc-picker .sc-tabs button{padding:5px 11px;font-size:.86rem;min-height:2.375rem;line-height:1.35}
+    .filters{gap:6px}
+    .filters button{padding:5px 9px;font-size:.82rem;min-height:2.375rem;line-height:1.35}
+    /* On phones the fixed control bar already shows scenario, step and tool,
+       so the duplicate banner above the map only pushes the map behind it. */
+    .map-banner.on{display:none}
+    .detail{padding:18px 14px}
+    .sc-bar{padding-inline:8px}
+    .sc-bar-inner{padding:10px 12px}
+    .sc-bar-text{-webkit-line-clamp:1;font-size:.92rem;margin:2px 0 6px}
+    .sc-bar-btns{gap:6px}
+    .sc-bar-btns .btn{padding:5px 13px;font-size:.92rem;min-height:2.5rem;line-height:1.35}
+    .sc-bar-title,.sc-bar-tool{font-size:.95rem}
+  }
+  @media (min-width:1600px){
+    .wrap{max-width:1320px}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .node .chip,.map .link-line,.node{transition:none}
+    .map .flow-line{animation:none}
+  }
+  @media print{
+    .langtoggle,.filters,.sc-controls,.sc-picker,.sc-bar,.hint{display:none}
+    .detail{position:static}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="brand"><span class="mark">ش</span>
+      <span>شادي عامر <small class="ltr">| Shady Amer</small></span>
+    </div>
+    <h1>
+      <span class="only-ar"><span class="hl ltr">Dynamics 365</span> في القلب… وكل الأدوات حوله</span>
+      <span class="only-en"><span class="hl">Dynamics 365</span> at the Heart, Every Tool Around It</span>
+    </h1>
+    <p class="tagline">
+      <span class="only-ar">قلب العمليات اللي بتخدمه Power Platform وتطبيقات Microsoft 365</span>
+      <span class="only-en">The heart of operations, served by Power Platform and Microsoft 365</span>
+    </p>
+    <p class="sub">
+      <span class="only-ar">في المنتصف <b class="ltr">Dynamics 365</b> قلب العمليات، وحوله طبقة الأساس المشترك اللي بتربطه بـ<b class="ltr">Power BI</b> و<b class="ltr">Power Automate</b> و<b class="ltr">Power Apps</b> و<b class="ltr">Copilot Studio</b> و<b class="ltr">Claude AI</b> وتطبيقات <b class="ltr">Microsoft 365</b> كلها — وإيه اللي بتكسبه الشركة لما كل الأدوات دي تخدم القلب صح.</span>
+      <span class="only-en">At the centre, <b>Dynamics 365</b> — the heart of operations — surrounded by the shared-foundation layer connecting it to <b>Power BI</b>, <b>Power Automate</b>, <b>Power Apps</b>, <b>Copilot Studio</b>, <b>Claude AI</b> and every <b>Microsoft 365</b> app — and what the business gains when they all serve the heart well.</span>
+    </p>
+    <div class="langtoggle" role="group" aria-label="Language / اللغة">
+      <label><input type="radio" name="lang" id="lang-ar" checked>العربية</label>
+      <label><input type="radio" name="lang" id="lang-en">English</label>
+    </div>
+    <p class="hint">
+      <span class="only-ar">دوس على Dynamics 365 في المنتصف أو أي أداة حوله عشان تشوف دورها وبتتصل بمين</span>
+      <span class="only-en">Tap Dynamics 365 at the centre, or any tool around it, to see its role and connections</span>
+    </p>
+  </header>
+
+  <!-- Interactive app (rendered by JavaScript) -->
+  <main class="app" id="app"></main>
+
+  <!-- Static fallback: readable without JavaScript, in both languages -->
+  <div class="fallback">
+    <div class="fb-ar" dir="rtl">
+      <h2>الفكرة باختصار</h2>
+      <p>في المنتصف Dynamics 365: قلب العمليات — المالية والمبيعات والمخزون والموارد البشرية. وحوله طبقة «الأساس المشترك» اللي بتربطه بكل شيء: هوية موحدة (Entra ID)، وبيانات في SharePoint وDataverse، وConnectors جاهزة — زي شجرة الحسابات في نظام ERP: لغة مشتركة تفهمها كل الوحدات. ثم خمس أدوات محرّكة، وحولها تطبيقات Microsoft 365 اليومية، وكلها بتخدم القلب.</p>
+      <h2>الأدوات المحرّكة</h2>
+      <ul>
+        <li><b>Power Apps</b> — واجهات إدخال سريعة فوق SharePoint وDataverse، تظهر داخل Teams.</li>
+        <li><b>Power Automate</b> — أتمتة واعتمادات وإشعارات بين كل التطبيقات.</li>
+        <li><b>Power BI</b> — لوحات مؤشرات حية من Excel وSharePoint وDynamics 365.</li>
+        <li><b>Copilot Studio</b> — مساعدون أذكياء داخل Teams يجيبون من مستندات الشركة بصلاحياتها.</li>
+        <li><b>Claude AI</b> — مثال على ذكاء اصطناعي خارجي: تلخيص وتحليل وصياغة عبر API، مع حذر في البيانات الحساسة.</li>
+      </ul>
+      <h2>تطبيقات Microsoft 365</h2>
+      <p class="ltr" style="text-align:right">Outlook · Teams · SharePoint · OneDrive · Excel · Word · PowerPoint · Forms · Lists · Planner · Bookings</p>
+      <h2>سيناريوهات عملية</h2>
+      <ul>
+        <li>طلب إجازة: Forms ← Power Automate اعتماد في Teams ← تسجيل في Dynamics 365 وتحديث تقويم Outlook.</li>
+        <li>فاتورة مورد: Outlook ← حفظ في SharePoint ← قراءة بالذكاء الاصطناعي ← اعتماد ← Dynamics 365 ← Power BI.</li>
+        <li>تقرير يومي: بيانات ← Power BI ← تنبيه صباحي في Teams عبر Power Automate.</li>
+        <li>تذكرة IT: Power Apps ← Lists ← Planner وإشعار Teams ← مؤشرات Power BI.</li>
+        <li>سؤال عن سياسة: مساعد ذكي في Teams يبحث في SharePoint ويجيب بالمصدر.</li>
+      </ul>
+      <h2>فوائد الربط</h2>
+      <ul>
+        <li>مصدر واحد للحقيقة بدل نسخ متضاربة من الملفات.</li>
+        <li>أتمتة الشغل المتكرر وتقليل الأخطاء اليدوية.</li>
+        <li>قرارات أسرع بلوحات حية وتنبيهات فورية.</li>
+        <li>أمان وصلاحيات موحدة بهوية واحدة.</li>
+        <li>تكلفة أقل من التطوير المخصص بالكامل.</li>
+        <li>ذكاء اصطناعي يعمل على بيانات شركتك نفسها.</li>
+      </ul>
+      <h2>تنبيهات مهمة</h2>
+      <ul>
+        <li>بعض الـConnectors تحتاج ترخيص Premium، ومشاركة تقارير Power BI تحتاج Pro أو Premium.</li>
+        <li>اشتراكات Copilot وClaude منفصلة عن اشتراك Microsoft 365.</li>
+        <li>حوكمة وDLP وصلاحيات واضحة قبل التوسع، وعدم إدخال بيانات حساسة لأدوات AI خارجية دون سياسة معتمدة.</li>
+        <li>ابدأ صغيرًا بسيناريو واحد، وقِس النتيجة، ثم توسّع.</li>
+      </ul>
+    </div>
+    <div class="fb-en" dir="ltr">
+      <h2>The idea in short</h2>
+      <p>At the centre sits Dynamics 365: the heart of operations — finance, sales, inventory and HR. Around it, the “shared foundation” layer connecting it to everything: one identity (Entra ID), data in SharePoint and Dataverse, and ready-made connectors — like the Chart of Accounts in an ERP: a common language every module understands. Then five engine tools, and around them the everyday Microsoft 365 apps — all serving the heart.</p>
+      <h2>The engine tools</h2>
+      <ul>
+        <li><b>Power Apps</b> — fast data-entry interfaces on SharePoint and Dataverse, surfaced inside Teams.</li>
+        <li><b>Power Automate</b> — automation, approvals and notifications between every app.</li>
+        <li><b>Power BI</b> — live dashboards from Excel, SharePoint and Dynamics 365.</li>
+        <li><b>Copilot Studio</b> — smart assistants in Teams that answer from company documents, respecting permissions.</li>
+        <li><b>Claude AI</b> — an example of external AI: summarising, analysis and drafting via API, with care around sensitive data.</li>
+      </ul>
+      <h2>Microsoft 365 apps</h2>
+      <p>Outlook · Teams · SharePoint · OneDrive · Excel · Word · PowerPoint · Forms · Lists · Planner · Bookings</p>
+      <h2>Practical scenarios</h2>
+      <ul>
+        <li>Leave request: Forms → Power Automate approval in Teams → recorded in Dynamics 365, Outlook calendar updated.</li>
+        <li>Supplier invoice: Outlook → saved to SharePoint → AI reads it → approval → Dynamics 365 → Power BI.</li>
+        <li>Daily report: data → Power BI → a morning alert in Teams via Power Automate.</li>
+        <li>IT ticket: Power Apps → Lists → Planner and a Teams notification → Power BI metrics.</li>
+        <li>Policy question: a smart assistant in Teams searches SharePoint and answers with the source.</li>
+      </ul>
+      <h2>Benefits of integration</h2>
+      <ul>
+        <li>One source of truth instead of conflicting file copies.</li>
+        <li>Repetitive work automated, fewer manual errors.</li>
+        <li>Faster decisions with live dashboards and instant alerts.</li>
+        <li>Unified security and permissions under one identity.</li>
+        <li>Lower cost than fully custom development.</li>
+        <li>AI that works on your own company data.</li>
+      </ul>
+      <h2>Important notes</h2>
+      <ul>
+        <li>Some connectors need a Premium licence, and sharing Power BI reports needs Pro or Premium.</li>
+        <li>Copilot and Claude subscriptions are separate from Microsoft 365.</li>
+        <li>Governance, DLP and clear permissions before scaling; never feed sensitive data to external AI tools without an approved policy.</li>
+        <li>Start small with one scenario, measure the result, then expand.</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    <p class="f-brand">شادي عامر <span class="ltr">| Shady Amer</span></p>
+    <p>
+      <span class="only-ar">خريطة تعليمية تفاعلية — <span class="ltr">Claude</span> مذكور كمثال على أدوات الذكاء الاصطناعي الخارجية، والأسماء التجارية ملك لأصحابها.</span>
+      <span class="only-en">An interactive educational map — Claude is shown as an example of external AI tools; all product names belong to their owners.</span>
+    </p>
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* ================= Data ================= */
+var UI = {
+  ar: {
+    buildingTitle: "تخيّل الشركة مبنى… وDynamics 365 قلبه",
+    buildingSub: "قبل الخريطة، الصورة البسيطة: قلب بيدير العمليات، ومكاتب، وشباك خدمة، وساعي لا ينام، ولوحة مدير، ومستشار ذكي — وكلهم بيخدموا القلب وبيكلموا بعض.",
+    mapTitle: "الخريطة: Dynamics 365 في القلب… وكل الأدوات حوله",
+    mapSub: "في المنتصف Dynamics 365 قلب العمليات، وحوله الدائرة الذهبية: طبقة الأساس المشترك اللي بتربطه بكل شيء، ثم خمس أدوات محرّكة، وحولها تطبيقات Microsoft 365 اليومية. دوس على القلب أو أي أداة تشوف دورها وخطوط اتصالها.",
+    filters: { all: "الكل", engine: "الأدوات المحرّكة", app: "تطبيقات Microsoft 365" },
+    ringEngine: "الأدوات المحرّكة", ringApp: "تطبيقات Microsoft 365",
+    cat: { core: "قلب العمليات", foundation: "طبقة الربط حول القلب", engine: "أداة محرّكة", app: "تطبيق Microsoft 365", external: "ذكاء اصطناعي خارجي (مثال)" },
+    foundationBar: "طبقة الربط حول القلب:", foundationTap: "دوس للتفاصيل",
+    connectsTo: "يتصل بـ", example: "مثال عملي", benefit: "المكسب",
+    scTitle: "خمسة سيناريوهات من الشغل الحقيقي",
+    scSub: "اختر سيناريو وشوف الحركة على الخريطة تحت، خطوة خطوة.",
+    showOnMap: "اعرض السيناريو على الخريطة", exitShow: "إنهاء العرض", mapJump: "الخريطة ↑", nowOnMap: "على الخريطة الآن:",
+    prev: "السابق", next: "التالي", play: "تشغيل", pause: "إيقاف", stepOf: "خطوة",
+    baTitle: "قبل وبعد: فاتورة مورد واحدة",
+    baSub: "نفس الفاتورة، نفس الشركة… الفرق الوحيد إن الأدوات بقى بينها كلام.",
+    baNote: "مثال توضيحي لتوضيح الفكرة؛ الأزمنة الفعلية تختلف حسب حجم الشركة وإجراءاتها.",
+    benTitle: "إيه اللي بتكسبه لما الأدوات تتصل؟",
+    benSub: "ست فوائد تتكرر في كل شركة ربطت منظومتها صح.",
+    warnTitle: "قبل ما تبدأ: تنبيهات الحوكمة والتراخيص",
+    warnSub: "الربط قوي، بس قوته محتاجة ضوابط — دي أهم النقاط اللي تتحقق منها الأول."
+  },
+  en: {
+    buildingTitle: "Imagine the company as a building — Dynamics 365 is its heart",
+    buildingSub: "Before the map, the simple picture: a heart running operations, offices, a service window, a courier who never sleeps, the manager's board, and a smart advisor — all serving the heart and talking to each other.",
+    mapTitle: "The map: Dynamics 365 at the heart, every tool around it",
+    mapSub: "At the centre, Dynamics 365 — the heart of operations — ringed by the golden circle: the shared-foundation layer connecting it to everything, then five engine tools, and around them the everyday Microsoft 365 apps. Tap the heart or any tool to see its role and connection lines.",
+    filters: { all: "All", engine: "Engine tools", app: "Microsoft 365 apps" },
+    ringEngine: "Engine tools", ringApp: "Microsoft 365 apps",
+    cat: { core: "Heart of operations", foundation: "The connecting layer around the heart", engine: "Engine tool", app: "Microsoft 365 app", external: "External AI (example)" },
+    foundationBar: "The connecting layer around the heart:", foundationTap: "tap for details",
+    connectsTo: "Connects to", example: "Practical example", benefit: "The gain",
+    scTitle: "Five scenarios from real work",
+    scSub: "Pick a scenario and watch the map below move, step by step.",
+    showOnMap: "Show the scenario on the map", exitShow: "End walkthrough", mapJump: "Map ↑", nowOnMap: "Now on the map:",
+    prev: "Previous", next: "Next", play: "Play", pause: "Pause", stepOf: "Step",
+    baTitle: "Before & after: one supplier invoice",
+    baSub: "Same invoice, same company — the only difference is that the tools now talk to each other.",
+    baNote: "An illustrative example; actual timings vary with company size and procedures.",
+    benTitle: "What do you gain when the tools connect?",
+    benSub: "Six benefits that show up in every company that integrates its ecosystem well.",
+    warnTitle: "Before you start: governance & licensing notes",
+    warnSub: "Integration is powerful, and power needs guardrails — check these points first."
+  }
+};
+
+var BUILDING = [
+  { color: "#0b3d91", mono: "D365", name: "Dynamics 365",
+    ar: { job: "قلب المبنى", text: "العمليات الأساسية عايشة هنا: مالية ومبيعات ومخزون وموارد بشرية. وكل اللي حوله في المبنى شغله يوصّل له ويخدمه." },
+    en: { job: "The heart of the building", text: "Core operations live here: finance, sales, inventory and HR. Everything around it in the building exists to reach it and serve it." } },
+  { color: "#2564cf", mono: "365", name: "Microsoft 365",
+    ar: { job: "المكاتب والأرشيف", text: "المكان اللي الشغل عايش فيه: إيميلات ومحادثات وملفات ومستندات، كلها بهوية واحدة وصلاحيات واحدة." },
+    en: { job: "The offices & archive", text: "Where the work lives: email, chats, files and documents — all under one identity and one set of permissions." } },
+  { color: "#742774", mono: "Pa", name: "Power Apps",
+    ar: { job: "شباك الخدمة", text: "الواجهة اللي الموظف بيقدّم منها طلبه أو يدخل بياناته، بدل نماذج ورقية وملفات Excel متنقلة." },
+    en: { job: "The service window", text: "The front desk where employees submit requests and enter data, instead of paper forms and wandering Excel files." } },
+  { color: "#0066ff", mono: "Au", name: "Power Automate",
+    ar: { job: "الساعي اللي ما بينامش", text: "بينقل الشغل من مكتب لمكتب: يطلب الاعتماد، يبعت التنبيه، يحدّث السجلات — في أي وقت ومن غير ما ينسى." },
+    en: { job: "The courier who never sleeps", text: "Carries work from desk to desk: requests approvals, sends alerts, updates records — at any hour, and never forgets." } },
+  { color: "#c49002", mono: "Bi", name: "Power BI",
+    ar: { job: "لوحة المدير", text: "غرفة التحكم: أرقام الشركة الحية في لوحة واحدة، بدل تقارير بتتجمع يدويًا آخر الشهر." },
+    en: { job: "The manager's board", text: "The control room: the company's live numbers on one board, instead of reports assembled by hand at month-end." } },
+  { color: "#0e7c86", mono: "AI", name: "Copilot · Claude",
+    ar: { job: "المستشار الذكي", text: "بيقرأ ويلخص ويصيغ ويجاوب من مستندات الشركة — بشرط إن الصلاحيات والسياسات تكون واضحة." },
+    en: { job: "The smart advisor", text: "Reads, summarises, drafts and answers from company documents — provided permissions and policies are clear." } }
+];
+
+/* ring: core (Dynamics 365, centre) | foundation (layer around it) | engine | app ; links: ids this node talks to */
+var NODES = [
+  { id: "foundation", ring: "foundation", color: "#0d2a54", mono: "⬢", name: "الأساس المشترك", nameEn: "Shared Foundation",
+    links: ["dynamics365", "powerapps", "powerautomate", "powerbi", "copilotstudio", "claude"],
+    ar: { role: "طبقة الربط حول القلب: هوية واحدة + بيانات واحدة + موصّلات جاهزة",
+      desc: "الطبقة اللي بتحيط بـDynamics 365 وبتربطه بكل أداة حوله: هوية موحدة عبر Entra ID، وبيانات محفوظة في SharePoint وDataverse، ومئات الـConnectors الجاهزة. زي شجرة الحسابات في نظام ERP بالضبط: لغة مشتركة تخلي القلب وكل الوحدات يفهموا بعض من غير ترجمة يدوية.",
+      example: "الموظف يسجل دخوله مرة واحدة، فتفتح له Dynamics 365 وكل التطبيقات بصلاحياته هو — والتطبيق اللي يبنيه قسم يقرأ بيانات القلب بأمان.",
+      benefit: "من غير الطبقة دي، كل ربط بالقلب بيبقى مشروع من الصفر؛ بيها، الربط بيبقى إعدادات." },
+    en: { role: "The connecting layer around the heart: one identity + one data layer + ready connectors",
+      desc: "The layer surrounding Dynamics 365 and connecting it to every tool around it: a unified identity through Entra ID, data stored in SharePoint and Dataverse, and hundreds of ready-made connectors. Exactly like the Chart of Accounts in an ERP: a common language so the heart and every module understand each other with no manual translation.",
+      example: "An employee signs in once and Dynamics 365 and every app open with their own permissions — and an app built by one department can safely read the heart's data.",
+      benefit: "Without this layer, every connection to the heart is a project from scratch; with it, integration becomes configuration." } },
+
+  { id: "powerapps", ring: "engine", color: "#742774", mono: "Pa", name: "Power Apps", nameEn: "Power Apps",
+    links: ["dynamics365", "sharepoint", "lists", "teams", "powerautomate", "planner"],
+    ar: { role: "شباك الخدمة: واجهات إدخال سريعة",
+      desc: "تطبيقات داخلية بتتبني بسرعة (Low-Code) فوق SharePoint أو Dataverse، وبتظهر للموظف داخل Teams أو على الموبايل. بدل ما البيانات تتجمع في ملفات Excel متنقلة، بتدخل مرة واحدة في مكانها الصح.",
+      example: "تطبيق طلبات شراء: الموظف يملأ الطلب، فيصل للمدير للاعتماد عبر Power Automate، ويتسجل تلقائيًا في Lists.",
+      benefit: "إدخال منظم من المصدر = أخطاء أقل وبيانات جاهزة للتقارير من أول لحظة." },
+    en: { role: "The service window: fast data-entry interfaces",
+      desc: "Internal apps built quickly (low-code) on top of SharePoint or Dataverse, surfaced inside Teams or on mobile. Instead of data collecting in wandering Excel files, it is entered once, in the right place.",
+      example: "A purchase-request app: the employee fills the request, it reaches the manager for approval via Power Automate, and is recorded automatically in Lists.",
+      benefit: "Structured entry at the source means fewer errors and report-ready data from the first moment." } },
+
+  { id: "powerautomate", ring: "engine", color: "#0066ff", mono: "Au", name: "Power Automate", nameEn: "Power Automate",
+    links: ["dynamics365", "outlook", "teams", "sharepoint", "forms", "planner", "powerbi", "bookings"],
+    ar: { role: "الساعي اللي ما بينامش: أتمتة واعتمادات",
+      desc: "محرك الـWorkflows: لما حدث يحصل في تطبيق، ينفذ سلسلة خطوات في تطبيقات تانية — اعتماد، إشعار، حفظ ملف، إنشاء مهمة، تحديث سجل. هو الغراء اللي بيربط المنظومة كلها ببعض.",
+      example: "نموذج Forms جديد ← إشعار واعتماد في Teams ← حفظ في SharePoint ← مهمة في Planner ← إيميل تأكيد من Outlook.",
+      benefit: "الشغل المتكرر بيتم لوحده، والاعتمادات ما بتتعطلش في صندوق بريد حد." },
+    en: { role: "The courier who never sleeps: automation & approvals",
+      desc: "The workflow engine: when an event happens in one app, it runs a chain of steps in others — approval, notification, file saved, task created, record updated. It is the glue holding the whole ecosystem together.",
+      example: "A new Forms response → approval and alert in Teams → saved to SharePoint → a Planner task → a confirmation email from Outlook.",
+      benefit: "Repetitive work happens by itself, and approvals no longer stall in someone's inbox." } },
+
+  { id: "powerbi", ring: "engine", color: "#c49002", mono: "Bi", name: "Power BI", nameEn: "Power BI",
+    links: ["dynamics365", "excel", "sharepoint", "teams", "powerpoint", "powerautomate"],
+    ar: { role: "لوحة المدير: أرقام حية في مكان واحد",
+      desc: "بيسحب البيانات من Excel وSharePoint وDataverse وDynamics 365 ويعرضها لوحات مؤشرات تفاعلية تتحدث تلقائيًا. وتقدر تضمّن اللوحة داخل Teams أو PowerPoint، وتنبيهاته ممكن تشغّل Flow في Power Automate.",
+      example: "لوحة مبيعات يومية من Dynamics 365، ولو رقم نزل عن حد معين يوصل تنبيه فوري لقناة Teams.",
+      benefit: "قرارات على أرقام النهاردة، مش تقرير الشهر اللي فات." },
+    en: { role: "The manager's board: live numbers in one place",
+      desc: "Pulls data from Excel, SharePoint, Dataverse and Dynamics 365 into interactive dashboards that refresh automatically. Dashboards embed inside Teams or PowerPoint, and their alerts can trigger a Power Automate flow.",
+      example: "A daily sales dashboard from Dynamics 365 — and if a number drops below a threshold, an instant alert lands in a Teams channel.",
+      benefit: "Decisions based on today's numbers, not last month's report." } },
+
+  { id: "copilotstudio", ring: "engine", color: "#0e7c86", mono: "Co", name: "Copilot Studio", nameEn: "Copilot Studio",
+    links: ["dynamics365", "teams", "sharepoint", "powerautomate", "outlook"],
+    ar: { role: "مساعدون أذكياء داخل بيئة الشركة",
+      desc: "بناء مساعدين (Agents) يجاوبوا الموظفين والعملاء من مستندات الشركة في SharePoint، ويحترموا صلاحيات كل مستخدم، ويقدروا ينفذوا إجراءات عبر Power Automate. الذكاء هنا شغال جوه حدود الشركة وحوكمتها.",
+      example: "موظف يسأل في Teams: «إيه سياسة الإجازات؟» فيجاوبه المساعد من ملف السياسات الرسمي مع رابط المصدر.",
+      benefit: "أسئلة متكررة بتتجاوب فورًا، وفرق الدعم بتتفرغ للشغل الأهم." },
+    en: { role: "Smart assistants inside the company boundary",
+      desc: "Build agents that answer employees and customers from company documents in SharePoint, respect each user's permissions, and can trigger actions through Power Automate. The intelligence works inside the company's governance.",
+      example: "An employee asks in Teams: “What is the leave policy?” and the assistant answers from the official policy file, with a source link.",
+      benefit: "Repeated questions get instant answers, and support teams focus on higher-value work." } },
+
+  { id: "claude", ring: "engine", external: true, color: "#c75b39", mono: "Cl", name: "Claude AI", nameEn: "Claude AI",
+    links: ["dynamics365", "word", "excel", "powerpoint", "sharepoint", "powerautomate"],
+    ar: { role: "مثال على ذكاء اصطناعي خارجي قوي",
+      desc: "أداة AI من خارج منظومة Microsoft: ممتازة في تلخيص المستندات الطويلة، تحليل الجداول، الصياغة، ومراجعة النصوص والكود. تتصل بالشغل عبر رفع ملفات أو API وConnectors — لكنها خارج حوكمة الشركة افتراضيًا، فمحتاجة سياسة واضحة لما يصح مشاركته.",
+      example: "تلخيص عقد طويل من Word، أو تحليل ملف Excel مبيعات واستخراج أهم ٥ ملاحظات قبل اجتماع الإدارة.",
+      benefit: "قدرات تحليل وصياغة قوية بسرعة — بشرط عدم إدخال بيانات سرية دون اعتماد." },
+    en: { role: "An example of powerful external AI",
+      desc: "An AI tool from outside the Microsoft ecosystem: excellent at summarising long documents, analysing spreadsheets, drafting, and reviewing text and code. It connects to work through file uploads or APIs and connectors — but it sits outside company governance by default, so it needs a clear policy on what may be shared.",
+      example: "Summarising a long Word contract, or analysing a sales Excel file and extracting the top five insights before a management meeting.",
+      benefit: "Strong analysis and drafting, fast — provided no confidential data goes in without approval." } },
+
+  { id: "outlook", ring: "app", color: "#0f6cbd", mono: "O", name: "Outlook", nameEn: "Outlook",
+    links: ["dynamics365", "powerautomate", "teams", "bookings", "copilotstudio"],
+    ar: { role: "البريد والتقويم: بوابة الشغل اليومية",
+      desc: "نقطة دخول طلبات كتير: فواتير، طلبات عملاء، دعوات اجتماعات. لما يتصل بـPower Automate، الإيميل المهم بيتحول لخطوة شغل بدل ما يضيع في الزحمة.",
+      example: "فاتورة توصل بالإيميل ← تتحفظ مرفقاتها في SharePoint ← تبدأ دورة اعتماد تلقائيًا.",
+      benefit: "مفيش طلب مهم بيضيع بين مئات الرسائل." },
+    en: { role: "Email & calendar: the daily front door",
+      desc: "The entry point for many requests: invoices, customer asks, meeting invites. Connected to Power Automate, an important email becomes a work step instead of getting lost in the noise.",
+      example: "An invoice arrives by email → its attachment is saved to SharePoint → an approval cycle starts automatically.",
+      benefit: "No important request gets buried among hundreds of messages." } },
+
+  { id: "teams", ring: "app", color: "#5b5fc7", mono: "T", name: "Teams", nameEn: "Teams",
+    links: ["dynamics365", "sharepoint", "planner", "powerapps", "powerbi", "copilotstudio", "forms"],
+    ar: { role: "غرفة العمليات: حيث يحدث الشغل",
+      desc: "المحادثات والاجتماعات والقنوات — وفوقها بتظهر تطبيقات Power Apps ولوحات Power BI واعتمادات Power Automate والمساعدون الأذكياء، فالموظف يشتغل من مكان واحد.",
+      example: "المدير يعتمد طلب إجازة من إشعار داخل Teams من غير ما يفتح أي نظام تاني.",
+      benefit: "تبديل أقل بين التطبيقات، وردود واعتمادات أسرع." },
+    en: { role: "The operations room: where work happens",
+      desc: "Chats, meetings and channels — with Power Apps, Power BI dashboards, Power Automate approvals and smart assistants surfaced on top, so employees work from one place.",
+      example: "A manager approves a leave request from a notification inside Teams, without opening any other system.",
+      benefit: "Less app-switching, faster replies and approvals." } },
+
+  { id: "sharepoint", ring: "app", color: "#038387", mono: "S", name: "SharePoint", nameEn: "SharePoint",
+    links: ["dynamics365", "onedrive", "lists", "powerapps", "powerautomate", "powerbi", "copilotstudio"],
+    ar: { role: "أرشيف الشركة ومخزن بياناتها المشترك",
+      desc: "مكتبات مستندات وقوائم بيانات بصلاحيات وإصدارات. هو مصدر البيانات اللي بتقرأ منه Power Apps وPower BI والمساعدون الأذكياء، فبيبقى «مصدر الحقيقة» الواحد.",
+      example: "ملف سياسات واحد معتمد في SharePoint يقرأ منه المساعد الذكي ويجاوب الموظفين — من غير نسخ متضاربة.",
+      benefit: "نسخة واحدة صحيحة من كل مستند، بصلاحيات مضبوطة." },
+    en: { role: "The company archive & shared data store",
+      desc: "Document libraries and data lists with permissions and versioning. It is the data source Power Apps, Power BI and smart assistants read from — the single “source of truth”.",
+      example: "One approved policy file in SharePoint that the smart assistant reads to answer employees — no conflicting copies.",
+      benefit: "One correct version of every document, with controlled permissions." } },
+
+  { id: "onedrive", ring: "app", color: "#28a8ea", mono: "Od", name: "OneDrive", nameEn: "OneDrive",
+    links: ["dynamics365", "word", "excel", "powerpoint", "sharepoint", "powerautomate"],
+    ar: { role: "ملفاتك الشخصية في الشغل، بأمان",
+      desc: "مساحة كل موظف لملفاته الجارية، متزامنة ومحفوظة بإصدارات. ولما الملف يبقى جاهز للمشاركة الرسمية، بيتنقل لـSharePoint أو يتشيرك برابط بصلاحيات.",
+      example: "مسودة تقرير في OneDrive، وبعد اعتمادها تتنقل لمكتبة SharePoint وتبقى المرجع الرسمي.",
+      benefit: "مفيش ملفات ضائعة على أجهزة، ومفيش نسخ «final-final»." },
+    en: { role: "Your personal work files, safely",
+      desc: "Each employee's space for working files, synced and versioned. When a file is ready for official sharing, it moves to SharePoint or is shared by a permissioned link.",
+      example: "A report draft lives in OneDrive; once approved it moves to a SharePoint library and becomes the official reference.",
+      benefit: "No files lost on laptops, and no “final-final” copies." } },
+
+  { id: "excel", ring: "app", color: "#217346", mono: "X", name: "Excel", nameEn: "Excel",
+    links: ["dynamics365", "powerbi", "powerautomate", "onedrive", "claude"],
+    ar: { role: "جداول وحسابات… وبوابة للبيانات",
+      desc: "لسه أسرع طريقة لتحليل سريع، لكن قيمته بتتضاعف لما جداوله تبقى مصدرًا حيًا لـPower BI، أو لما Power Automate يحدّث صفوفه تلقائيًا بدل الإدخال اليدوي.",
+      example: "ملف مبيعات Excel في OneDrive بيغذي لوحة Power BI تتحدث لوحدها كل يوم.",
+      benefit: "نفس الجدول اللي تعرفه، بس بيتحول لتقرير حي بدل صورة ثابتة." },
+    en: { role: "Spreadsheets & calculations — and a data gateway",
+      desc: "Still the fastest way to analyse quickly, but its value multiplies when its tables feed Power BI live, or when Power Automate updates its rows instead of manual typing.",
+      example: "A sales Excel file in OneDrive feeds a Power BI dashboard that refreshes itself daily.",
+      benefit: "The spreadsheet you know, turned into a living report instead of a static snapshot." } },
+
+  { id: "word", ring: "app", color: "#2b579a", mono: "W", name: "Word", nameEn: "Word",
+    links: ["dynamics365", "sharepoint", "onedrive", "claude", "powerautomate"],
+    ar: { role: "المستندات والعقود والتقارير",
+      desc: "كتابة وتحرير جماعي بإصدارات محفوظة في SharePoint وOneDrive. ودورات اعتماد المستندات بتتم عبر Power Automate، والتلخيص والصياغة ممكن يساعد فيها AI مع مراجعة بشرية.",
+      example: "عقد جديد: صياغة في Word ← اعتماد عبر Power Automate ← حفظ النسخة المعتمدة في SharePoint.",
+      benefit: "مستند واحد بيتعدل جماعيًا، بدل نسخ رايحة جاية بالإيميل." },
+    en: { role: "Documents, contracts & reports",
+      desc: "Writing and co-authoring with versions kept in SharePoint and OneDrive. Document approval cycles run through Power Automate, and AI can help summarise and draft — with human review.",
+      example: "A new contract: drafted in Word → approved via Power Automate → the approved version saved in SharePoint.",
+      benefit: "One document edited together, instead of copies flying back and forth by email." } },
+
+  { id: "powerpoint", ring: "app", color: "#c43e1c", mono: "Pp", name: "PowerPoint", nameEn: "PowerPoint",
+    links: ["dynamics365", "powerbi", "onedrive", "claude", "teams"],
+    ar: { role: "عروض الإدارة والاجتماعات",
+      desc: "العرض القوي بيتبني على أرقام حية: شرائح Power BI مضمّنة بتتحدث لوحدها، والعرض نفسه بيتقدم ويتناقش داخل اجتماع Teams.",
+      example: "عرض مجلس الإدارة فيه لوحة Power BI حية — الأرقام بتاعة النهاردة، مش لقطة من أسبوع.",
+      benefit: "اجتماعات على أرقام محدثة، من غير إعادة تجهيز الشرائح كل مرة." },
+    en: { role: "Management presentations & meetings",
+      desc: "A strong deck is built on live numbers: embedded Power BI slides refresh themselves, and the deck is presented and discussed inside a Teams meeting.",
+      example: "A board deck with a live Power BI dashboard — today's numbers, not a snapshot from last week.",
+      benefit: "Meetings on up-to-date figures, without rebuilding slides every time." } },
+
+  { id: "forms", ring: "app", color: "#2e8b6e", mono: "F", name: "Forms", nameEn: "Forms",
+    links: ["dynamics365", "powerautomate", "excel", "sharepoint", "teams"],
+    ar: { role: "جمع البيانات والطلبات والاستبيانات",
+      desc: "أسرع بداية لأي عملية: نموذج في دقائق يجمع طلبات أو ردود، وكل رد ممكن يشغّل Flow في Power Automate وينزل في Excel أو SharePoint.",
+      example: "نموذج طلب إجازة: كل تقديم يشغّل اعتمادًا فوريًا عند المدير في Teams.",
+      benefit: "بداية سريعة من غير تطوير، وبيانات منظمة من أول رد." },
+    en: { role: "Collecting data, requests & surveys",
+      desc: "The fastest start to any process: a form in minutes collects requests or responses, and every response can trigger a Power Automate flow and land in Excel or SharePoint.",
+      example: "A leave-request form: every submission instantly triggers a manager approval in Teams.",
+      benefit: "A quick start with no development, and structured data from the first response." } },
+
+  { id: "lists", ring: "app", color: "#a4262c", mono: "L", name: "Lists", nameEn: "Lists",
+    links: ["dynamics365", "sharepoint", "powerapps", "powerautomate", "teams"],
+    ar: { role: "سجلات ومتابعة منظمة بدل الجداول المتنقلة",
+      desc: "قوائم بيانات بصلاحيات وعروض مختلفة (جدول، بطاقات، تقويم) مبنية على SharePoint. هي المخزن الخفيف اللي بتشتغل عليه تطبيقات Power Apps ودورات Power Automate.",
+      example: "سجل تذاكر IT في Lists: كل تذكرة ليها حالة ومسؤول، والتنبيهات بتطلع تلقائيًا.",
+      benefit: "متابعة واضحة لحالة كل طلب، من غير ملف Excel بيتعدل من خمسة أشخاص." },
+    en: { role: "Organised records & tracking, not wandering sheets",
+      desc: "Data lists with permissions and multiple views (grid, cards, calendar), built on SharePoint. The lightweight store that Power Apps and Power Automate flows work on.",
+      example: "An IT ticket register in Lists: every ticket has a status and an owner, and alerts go out automatically.",
+      benefit: "Clear tracking of every request, without one Excel file edited by five people." } },
+
+  { id: "planner", ring: "app", color: "#31752f", mono: "Pl", name: "Planner", nameEn: "Planner",
+    links: ["dynamics365", "teams", "powerautomate", "outlook", "powerapps"],
+    ar: { role: "مهام الفريق ومواعيدها",
+      desc: "لوحات مهام بمسؤول وموعد نهائي وحالة، ظاهرة داخل Teams. وPower Automate يقدر ينشئ مهام تلقائيًا من طلبات أو تذاكر أو اجتماعات.",
+      example: "تذكرة IT جديدة ← مهمة Planner للفني المختص ← تذكير تلقائي قبل الموعد النهائي.",
+      benefit: "مفيش مهمة بتقع بين الكراسي، والمسؤولية واضحة." },
+    en: { role: "Team tasks & deadlines",
+      desc: "Task boards with an owner, a due date and a status, visible inside Teams. Power Automate can create tasks automatically from requests, tickets or meetings.",
+      example: "A new IT ticket → a Planner task for the right technician → an automatic reminder before the deadline.",
+      benefit: "No task falls between the chairs, and ownership is clear." } },
+
+  { id: "bookings", ring: "app", color: "#0e7c86", mono: "Bk", name: "Bookings", nameEn: "Bookings",
+    links: ["dynamics365", "outlook", "teams", "powerautomate"],
+    ar: { role: "حجز المواعيد مع العملاء والزوار",
+      desc: "صفحة حجز يختار منها العميل موعده، فيتأكد الحجز في تقويم Outlook ويتولد رابط اجتماع Teams وتذكيرات تلقائية — من غير رايح جاي بالإيميل.",
+      example: "عميل يحجز اجتماع تعريف بالخدمة ← تأكيد فوري ← رابط Teams ← تذكير قبل الموعد.",
+      benefit: "مواعيد بتتظبط لوحدها، وحضور أعلى بفضل التذكيرات." },
+    en: { role: "Appointment booking with customers & visitors",
+      desc: "A booking page where the customer picks a slot; the booking lands in the Outlook calendar with a Teams meeting link and automatic reminders — no email ping-pong.",
+      example: "A customer books a service intro call → instant confirmation → Teams link → a reminder before the meeting.",
+      benefit: "Meetings schedule themselves, and reminders lift attendance." } },
+
+  { id: "dynamics365", ring: "core", color: "#0b3d91", mono: "D365", name: "Dynamics 365", nameEn: "Dynamics 365",
+    links: ["foundation", "powerapps", "powerautomate", "powerbi", "copilotstudio", "claude", "outlook", "teams", "sharepoint", "onedrive", "excel", "word", "powerpoint", "forms", "lists", "planner", "bookings"],
+    ar: { role: "قلب العمليات: المالية والمبيعات والمخزون والموارد البشرية",
+      desc: "هنا عايشة عمليات الشركة الأساسية — مالية ومبيعات ومخزون وموارد بشرية — وعشان كده هو في مركز الخريطة: حوله طبقة الأساس المشترك بتربطه بكل شيء، والأدوات المحرّكة وتطبيقات Microsoft 365 كلها بتخدمه: إدخال واعتماد من Teams، وتقارير حية في Power BI، ومساعدون أذكياء يجاوبوا من بياناته ومستنداته.",
+      example: "فاتورة مورد معتمدة في دورة Power Automate تتسجل في Dynamics 365، وتظهر فورًا في لوحة مستحقات Power BI — القلب استلم، وكل الأدوات عرفت.",
+      benefit: "الـERP ما بيبقاش جزيرة لوحده؛ بيبقى القلب اللي بيضخ البيانات لشغل الشركة اليومي كله." },
+    en: { role: "The heart of operations: finance, sales, inventory & HR",
+      desc: "The company's core operations — finance, sales, inventory, HR — live here, which is why it sits at the centre of the map: the shared-foundation layer around it connects it to everything, and the engine tools and Microsoft 365 apps all serve it — entry and approvals from Teams, live reports in Power BI, and smart assistants answering from its data and documents.",
+      example: "A supplier invoice approved in a Power Automate cycle is posted in Dynamics 365 and appears instantly on a Power BI payables dashboard — the heart receives, and every tool knows.",
+      benefit: "The ERP stops being an island and becomes the heart pumping data through the company's daily work." } }
+];
+
+var SCENARIOS = [
+  { id: "leave",
+    ar: { title: "طلب إجازة", sub: "من التقديم للاعتماد من غير ورقة واحدة ولا إيميل متابعة." },
+    en: { title: "Leave request", sub: "From submission to approval with no paper and no follow-up emails." },
+    steps: [
+      { tool: "forms", ar: "الموظف يملأ نموذج طلب الإجازة في دقيقة: التواريخ والسبب والبديل أثناء الغياب.",
+        en: "The employee fills the leave form in a minute: dates, reason, and who covers during the absence." },
+      { tool: "powerautomate", ar: "الرد يشغّل Flow فورًا: يتحقق من رصيد الإجازات ويجهّز طلب الاعتماد.",
+        en: "The response instantly triggers a flow: it checks the leave balance and prepares the approval request." },
+      { tool: "teams", ar: "المدير يستلم الاعتماد داخل Teams ويوافق أو يرفض بضغطة واحدة من موبايله.",
+        en: "The manager receives the approval inside Teams and approves or rejects with one tap from their phone." },
+      { tool: "dynamics365", ar: "القرار يتسجل في Dynamics 365 في سجل الموظف، ورصيد إجازاته يتحدث تلقائيًا في قلب العمليات.",
+        en: "The decision is recorded in Dynamics 365 on the employee record, and their leave balance updates automatically at the heart of operations." },
+      { tool: "outlook", ar: "حدث يتضاف لتقويم الفريق، والموظف يستلم تأكيدًا بالإيميل — انتهت الدورة.",
+        en: "An event is added to the team calendar and the employee gets an email confirmation — cycle complete." }
+    ] },
+  { id: "invoice",
+    ar: { title: "فاتورة مورد", sub: "من صندوق البريد إلى دفتر الحسابات ولوحة الإدارة." },
+    en: { title: "Supplier invoice", sub: "From the inbox to the ledger and the management dashboard." },
+    steps: [
+      { tool: "outlook", ar: "الفاتورة توصل بالإيميل من المورد كمرفق PDF.",
+        en: "The invoice arrives by email from the supplier as a PDF attachment." },
+      { tool: "powerautomate", ar: "Flow يحفظ المرفق تلقائيًا في مكتبة فواتير SharePoint ويفتح سجل متابعة.",
+        en: "A flow saves the attachment automatically to the SharePoint invoices library and opens a tracking record." },
+      { tool: "claude", ar: "الذكاء الاصطناعي يقرأ الفاتورة ويستخرج المورد والمبلغ وتاريخ الاستحقاق (مع مراجعة بشرية قبل الاعتماد).",
+        en: "AI reads the invoice and extracts the supplier, amount and due date (with human review before approval)." },
+      { tool: "teams", ar: "طلب اعتماد يصل للإدارة المالية في Teams مع ملخص الفاتورة ورابطها.",
+        en: "An approval request reaches Finance in Teams with the invoice summary and link." },
+      { tool: "dynamics365", ar: "بعد الاعتماد تتسجل الفاتورة في Dynamics 365 وتدخل دورة الدفع الرسمية.",
+        en: "Once approved, the invoice is posted in Dynamics 365 and enters the official payment cycle." },
+      { tool: "powerbi", ar: "لوحة المستحقات تتحدث فورًا: الإدارة شايفة اللي هيتدفع وامتى.",
+        en: "The payables dashboard updates instantly: management sees what will be paid, and when." }
+    ] },
+  { id: "report",
+    ar: { title: "تقرير يومي للإدارة", sub: "أرقام الصباح جاهزة قبل أول اجتماع." },
+    en: { title: "Daily management report", sub: "The morning numbers are ready before the first meeting." },
+    steps: [
+      { tool: "dynamics365", ar: "بيانات المبيعات والمخزون والتحصيل تتحدث في نظام الأعمال خلال اليوم.",
+        en: "Sales, inventory and collections data update in the business system through the day." },
+      { tool: "excel", ar: "أهداف وميزانيات الفرق موجودة في ملفات Excel مشتركة ومضبوطة الصلاحيات.",
+        en: "Team targets and budgets live in shared, permission-controlled Excel files." },
+      { tool: "powerbi", ar: "اللوحة تجمع المصدرين وتقارن الفعلي بالمستهدف تلقائيًا كل صباح.",
+        en: "The dashboard merges both sources and compares actuals to targets automatically every morning." },
+      { tool: "powerautomate", ar: "Flow يبعت ملخص اللوحة لقناة الإدارة في Teams في موعد ثابت، وتنبيه فوري لو رقم خرج عن الحد.",
+        en: "A flow posts the dashboard summary to the management Teams channel at a fixed time, with an instant alert if a number goes out of range." },
+      { tool: "teams", ar: "الاجتماع يبدأ من الأرقام نفسها، والنقاش يبقى عن القرار مش عن تجميع البيانات.",
+        en: "The meeting starts from the numbers themselves — the discussion is about decisions, not gathering data." }
+    ] },
+  { id: "ticket",
+    ar: { title: "تذكرة دعم IT", sub: "طلب واضح، ومسؤول معروف، وحالة متابعة للنهاية." },
+    en: { title: "IT support ticket", sub: "A clear request, a known owner, and a status tracked to the end." },
+    steps: [
+      { tool: "powerapps", ar: "الموظف يفتح تطبيق الدعم داخل Teams ويصف المشكلة ويضيف صورة.",
+        en: "The employee opens the support app inside Teams, describes the problem and adds a screenshot." },
+      { tool: "lists", ar: "التذكرة تتسجل في سجل الدعم برقم وحالة «جديدة» وأولوية.",
+        en: "The ticket is recorded in the support register with a number, a “new” status and a priority." },
+      { tool: "powerautomate", ar: "Flow يصنّف التذكرة ويعيّنها للفني المختص حسب نوع المشكلة.",
+        en: "A flow classifies the ticket and assigns it to the right technician by problem type." },
+      { tool: "planner", ar: "مهمة تتفتح في Planner بموعد مستهدف، وتذكيرات تلقائية قبل تجاوزه.",
+        en: "A Planner task opens with a target time, and automatic reminders fire before it slips." },
+      { tool: "teams", ar: "الموظف يستلم تحديثات الحالة في Teams، ويقيّم الخدمة بعد الإغلاق.",
+        en: "The employee receives status updates in Teams and rates the service after closure." },
+      { tool: "powerbi", ar: "لوحة مؤشرات تعرض زمن الاستجابة والالتزام بـSLA شهريًا للإدارة.",
+        en: "A metrics dashboard shows response times and SLA compliance to management monthly." }
+    ] },
+  { id: "policy",
+    ar: { title: "سؤال عن سياسة الشركة", sub: "إجابة فورية من المصدر الرسمي، بدل انتظار رد." },
+    en: { title: "A question about company policy", sub: "An instant answer from the official source, instead of waiting for a reply." },
+    steps: [
+      { tool: "teams", ar: "موظف جديد يسأل المساعد الذكي في Teams: «إيه سياسة العمل من المنزل؟»",
+        en: "A new employee asks the smart assistant in Teams: “What is the work-from-home policy?”" },
+      { tool: "copilotstudio", ar: "المساعد يفهم السؤال ويبحث في مستندات السياسات المعتمدة فقط.",
+        en: "The assistant understands the question and searches only the approved policy documents." },
+      { tool: "sharepoint", ar: "الإجابة بتتولد من ملف السياسة الرسمي في SharePoint، مع رابط المصدر للإطلاع.",
+        en: "The answer is generated from the official policy file in SharePoint, with a source link to read more." },
+      { tool: "powerautomate", ar: "لو مفيش إجابة واضحة، المساعد يفتح طلبًا تلقائيًا لفريق الموارد البشرية بدل ما يخمّن.",
+        en: "If there is no clear answer, the assistant opens a request to HR automatically instead of guessing." },
+      { tool: "powerbi", ar: "تقارير الأسئلة المتكررة بتساعد الإدارة تعرف إيه السياسات اللي محتاجة توضيح.",
+        en: "Reports on repeated questions help management see which policies need clarifying." }
+    ] }
+];
+
+var BEFORE_AFTER = {
+  ar: {
+    before: { title: "قبل الربط", time: "أيام… ومتابعة يدوية",
+      steps: ["الفاتورة توصل بالإيميل وتتطبع أو تتحفظ على جهاز موظف.",
+        "تتنقل يدويًا بين الإدارات للتوقيع والاعتماد، وممكن تتعطل عند حد في إجازة.",
+        "بياناتها تتدخل يدويًا في النظام، مع احتمال خطأ في رقم أو مبلغ.",
+        "المورد يتصل يسأل عن الدفع، ومحدش عارف الفاتورة وصلت لفين.",
+        "تقرير المستحقات يتجمع يدويًا آخر الشهر من ملفات متفرقة."] },
+    after: { title: "بعد الربط", time: "دقائق للاعتماد… وتتبع لحظي",
+      steps: ["الفاتورة تتحفظ تلقائيًا في SharePoint أول ما توصل بالإيميل.",
+        "الذكاء الاصطناعي يستخرج بياناتها، والاعتماد يوصل للإدارة المالية في Teams.",
+        "بعد الاعتماد تتسجل في Dynamics 365 من غير إعادة إدخال.",
+        "حالة الفاتورة معروفة لحظة بلحظة: عند مين، ومن امتى.",
+        "لوحة Power BI تعرض المستحقات ومواعيدها محدثة دائمًا."] }
+  },
+  en: {
+    before: { title: "Before integration", time: "Days… and manual chasing",
+      steps: ["The invoice arrives by email and is printed or saved on an employee's laptop.",
+        "It moves by hand between departments for signatures, and can stall with someone on leave.",
+        "Its data is typed into the system manually, with a chance of a wrong number or amount.",
+        "The supplier calls to ask about payment, and nobody knows where the invoice is.",
+        "The payables report is assembled by hand at month-end from scattered files."] },
+    after: { title: "After integration", time: "Minutes to approve… live tracking",
+      steps: ["The invoice is saved to SharePoint automatically the moment it arrives by email.",
+        "AI extracts its data, and the approval reaches Finance in Teams.",
+        "Once approved, it is posted in Dynamics 365 with no re-typing.",
+        "The invoice status is known moment by moment: with whom, and since when.",
+        "A Power BI dashboard shows payables and due dates, always up to date."] }
+  }
+};
+
+var BENEFITS = [
+  { ar: { t: "مصدر واحد للحقيقة", d: "البيان بيتكتب مرة واحدة في مكانه الصح — العمليات في Dynamics 365 والمستندات في SharePoint — وكل الأدوات تقرأ منه، فتختفي النسخ المتضاربة و«أنهي ملف هو الصح؟»" },
+    en: { t: "One source of truth", d: "Data is written once, in the right place — operations in Dynamics 365, documents in SharePoint — and every tool reads from it, so conflicting copies and “which file is correct?” disappear." } },
+  { ar: { t: "أتمتة الشغل المتكرر", d: "الاعتمادات والتنبيهات ونقل البيانات بين الأنظمة بيحصل لوحده، والموظفين يتفرغوا للشغل اللي محتاج حكم بشري." },
+    en: { t: "Repetitive work automated", d: "Approvals, alerts and data movement between systems happen by themselves, freeing people for work that needs human judgement." } },
+  { ar: { t: "قرارات أسرع", d: "لوحات حية وتنبيهات فورية بتخلي الإدارة تشوف المشكلة وهي صغيرة، بدل اكتشافها في تقرير آخر الشهر." },
+    en: { t: "Faster decisions", d: "Live dashboards and instant alerts let management see a problem while it is small, instead of discovering it in a month-end report." } },
+  { ar: { t: "أمان وصلاحيات موحدة", d: "هوية واحدة وصلاحيات واحدة عبر المنظومة: مين يشوف إيه معروف ومضبوط، والمساعد الذكي بيحترم نفس الحدود." },
+    en: { t: "Unified security & permissions", d: "One identity and one permission model across the ecosystem: who sees what is known and controlled, and the smart assistant respects the same boundaries." } },
+  { ar: { t: "تكلفة أقل من التطوير المخصص", d: "أدوات Low-Code وConnectors جاهزة بتبني حلول في أيام بدل شهور تطوير، وبصيانة أخف على فريق تقنية المعلومات." },
+    en: { t: "Lower cost than custom development", d: "Low-code tools and ready connectors build solutions in days instead of months of development, with lighter maintenance for IT." } },
+  { ar: { t: "ذكاء اصطناعي على بياناتك", d: "لما المستندات والبيانات منظمة ومتصلة، الـAI يقدر يلخص ويجاوب ويحلل من شغل شركتك الحقيقي — مش من معلومات عامة." },
+    en: { t: "AI on your own data", d: "When documents and data are organised and connected, AI can summarise, answer and analyse from your company's real work — not generic information." } }
+];
+
+var WARNINGS = [
+  { ar: { t: "Connectors بترخيص Premium", d: "بعض الموصّلات — خصوصًا HTTP والأنظمة الخارجية وAPI أدوات AI — تحتاج ترخيص Power Platform Premium، فاحسبها في الميزانية من الأول." },
+    en: { t: "Premium connectors", d: "Some connectors — especially HTTP, external systems and AI tool APIs — need a Power Platform Premium licence, so budget for them from the start." } },
+  { ar: { t: "تراخيص Power BI", d: "بناء التقارير مجاني تقريبًا، لكن مشاركتها مع الفريق تحتاج Power BI Pro أو سعة Premium حسب حجم الشركة." },
+    en: { t: "Power BI licensing", d: "Building reports is nearly free, but sharing them with the team needs Power BI Pro or Premium capacity, depending on company size." } },
+  { ar: { t: "اشتراكات AI منفصلة", d: "Microsoft 365 Copilot وClaude اشتراكات إضافية فوق اشتراك Microsoft 365 الأساسي، ولكل منها خطط أعمال بضوابط مختلفة." },
+    en: { t: "Separate AI subscriptions", d: "Microsoft 365 Copilot and Claude are add-on subscriptions on top of base Microsoft 365, each with business plans and different controls." } },
+  { ar: { t: "حوكمة وDLP", d: "سياسات منع تسرب البيانات (DLP)، وبيئات منفصلة للتطوير والإنتاج، وصلاحيات واضحة — قبل ما التطبيقات والـFlows تنتشر بلا ضابط." },
+    en: { t: "Governance & DLP", d: "Data-loss-prevention policies, separate dev/production environments, and clear permissions — before apps and flows spread unchecked." } },
+  { ar: { t: "بيانات حساسة مع AI خارجي", d: "لا تلصق بيانات سرية أو شخصية في أدوات AI خارجية دون سياسة معتمدة وخطة أعمال مناسبة، وراجع مخرجات الـAI بشريًا قبل الاعتماد عليها." },
+    en: { t: "Sensitive data & external AI", d: "Never paste confidential or personal data into external AI tools without an approved policy and a suitable business plan, and review AI output before relying on it." } },
+  { ar: { t: "ابدأ صغيرًا وقِس", d: "اختر سيناريو واحدًا مؤلمًا ومتكررًا، نفّذه، وقِس الوقت الموفّر — نجاح صغير موثّق بيفتح الباب للتوسع بثقة." },
+    en: { t: "Start small, then measure", d: "Pick one painful, repeated scenario, implement it, and measure the time saved — one documented small win opens the door to confident expansion." } }
+];
+
+/* ================= App ================= */
+var byId = {};
+NODES.forEach(function (n) { byId[n.id] = n; });
+var CENTER = "dynamics365";
+var state = { lang: "ar", selected: CENTER, filter: "all", scenario: 0, step: 0, playing: false, timer: null, scenarioMode: false };
+var POS = {};
+
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+function nodeName(n) { return state.lang === "ar" ? n.name : n.nameEn; }
+
+function positions() {
+  var engines = NODES.filter(function (n) { return n.ring === "engine"; });
+  var apps = NODES.filter(function (n) { return n.ring === "app"; });
+  var pos = {}; pos[CENTER] = { x: 50, y: 50 };
+  engines.forEach(function (n, i) {
+    var a = (-90 + i * (360 / engines.length)) * Math.PI / 180;
+    pos[n.id] = { x: 50 + 31 * Math.cos(a), y: 50 + 31 * Math.sin(a) };
+  });
+  apps.forEach(function (n, i) {
+    var a = (-90 + i * (360 / apps.length)) * Math.PI / 180;
+    pos[n.id] = { x: 50 + 44 * Math.cos(a), y: 50 + 44 * Math.sin(a) };
+  });
+  return pos;
+}
+
+function render() {
+  var L = state.lang, t = UI[L];
+  document.documentElement.lang = L;
+  document.documentElement.dir = L === "ar" ? "rtl" : "ltr";
+  var html = "";
+
+  /* Building analogy */
+  html += '<section><div class="sec-head"><h2>' + esc(t.buildingTitle) + '</h2><p>' + esc(t.buildingSub) + '</p></div><div class="building">';
+  BUILDING.forEach(function (b) {
+    html += '<article class="role-card"><div class="tile" style="background:' + b.color + '">' + esc(b.mono) + '</div>' +
+      '<h3>' + esc(b.name) + '</h3><div class="job">' + esc(b[L].job) + '</div><p>' + esc(b[L].text) + '</p></article>';
+  });
+  html += '</div></section>';
+
+  /* Map + detail */
+  var pos = positions(); POS = pos;
+  html += '<section><div class="sec-head"><h2>' + esc(t.mapTitle) + '</h2><p>' + esc(t.mapSub) + '</p></div>';
+
+  /* Scenario picker: directly above the map, so the movement below stays in view */
+  html += '<div class="sc-picker" id="scenario-picker">' +
+    '<div class="sc-picker-head"><h3 id="sc-picker-title">' + esc(t.scTitle) + '</h3><p>' + esc(t.scSub) + '</p></div>' +
+    '<div class="sc-tabs" role="group" aria-labelledby="sc-picker-title">';
+  SCENARIOS.forEach(function (s, i) {
+    html += '<button type="button" data-scenario="' + i + '" aria-pressed="' + (state.scenario === i) + '">' + esc(s[L].title) + '</button>';
+  });
+  html += '</div></div>';
+
+  html += '<div class="map-grid"><div class="map-card" id="map-card"><div class="map-banner" id="map-banner" aria-live="polite"></div><div class="filters" role="group">';
+  ["all", "engine", "app"].forEach(function (f) {
+    html += '<button type="button" data-filter="' + f + '" aria-pressed="' + (state.filter === f) + '">' + esc(t.filters[f]) + '</button>';
+  });
+  html += '</div><div class="map" id="map">';
+  html += '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
+    '<circle class="ring-circle" cx="50" cy="50" r="31"></circle>' +
+    '<circle class="ring-circle" cx="50" cy="50" r="44"></circle>' +
+    '<circle class="foundation-ring" id="foundation-ring" cx="50" cy="50" r="16.5"></circle>';
+  NODES.forEach(function (n) {
+    if (n.id === CENTER || n.id === "foundation") return;
+    var p = pos[n.id];
+    html += '<line class="link-line" data-line="' + n.id + '" x1="50" y1="50" x2="' + p.x + '" y2="' + p.y + '" stroke="' + n.color + '"></line>';
+  });
+  html += '<g id="scenario-overlay"></g></svg>';
+  NODES.forEach(function (n) {
+    if (n.id === "foundation") return;
+    var p = pos[n.id];
+    var label = n.ring === "core"
+      ? '<span class="dot">' + esc(n.mono) + '</span><span class="lbl">' + esc(nodeName(n)) + '</span>' +
+        '<span class="core-sub">' + (L === "ar" ? "قلب العمليات · ERP / CRM" : "Heart of operations · ERP / CRM") + '</span>'
+      : '<span class="dot">' + esc(n.mono) + '</span><span class="lbl ltr">' + esc(nodeName(n)) + '</span>';
+    html += '<button type="button" class="node ' + n.ring + '" data-node="' + n.id + '" aria-pressed="' + (state.selected === n.id) + '"' +
+      ' style="left:' + p.x + '%;top:' + p.y + '%;--c:' + n.color + '"><span class="sc-badge" aria-hidden="true"></span><span class="chip">' + label + '</span></button>';
+  });
+  html += '</div><button type="button" class="foundation-bar" id="foundation-bar" aria-pressed="false">' +
+    '<span>' + esc(t.foundationBar) + '</span><b>' + esc(nodeName(byId.foundation)) + '</b>' +
+    '<span class="ltr">Entra ID · Dataverse · Connectors</span><span>— ' + esc(t.foundationTap) + '</span></button>' +
+    '</div><aside class="detail" id="detail" aria-live="polite"></aside></div></section>';
+
+  /* Scenario steps (the picker itself sits directly above the map) */
+  html += '<section aria-labelledby="sc-picker-title"><div class="sc-card" id="scenario-card"></div></section>';
+
+  /* Before / after */
+  var ba = BEFORE_AFTER[L];
+  html += '<section><div class="sec-head"><h2>' + esc(t.baTitle) + '</h2><p>' + esc(t.baSub) + '</p></div><div class="ba-grid">';
+  ["before", "after"].forEach(function (k) {
+    html += '<article class="ba-card ' + k + '"><h3>' + esc(ba[k].title) + '</h3><p class="ba-time">' + esc(ba[k].time) + '</p><ol>';
+    ba[k].steps.forEach(function (s) { html += '<li>' + esc(s) + '</li>'; });
+    html += '</ol></article>';
+  });
+  html += '</div><p class="ba-note">' + esc(t.baNote) + '</p></section>';
+
+  /* Benefits */
+  html += '<section><div class="sec-head"><h2>' + esc(t.benTitle) + '</h2><p>' + esc(t.benSub) + '</p></div><div class="benefits">';
+  BENEFITS.forEach(function (b, i) {
+    html += '<article class="benefit-card"><div class="b-num">' + (i + 1) + '</div><h3>' + esc(b[L].t) + '</h3><p>' + esc(b[L].d) + '</p></article>';
+  });
+  html += '</div></section>';
+
+  /* Warnings */
+  html += '<section><div class="warnings"><h2>' + esc(t.warnTitle) + '</h2><p class="w-sub">' + esc(t.warnSub) + '</p><ul>';
+  WARNINGS.forEach(function (w) {
+    html += '<li><b>' + esc(w[L].t) + '</b><span>' + esc(w[L].d) + '</span></li>';
+  });
+  html += '</ul></div></section>';
+
+  html += '<div class="sc-bar" id="sc-bar"></div>';
+  document.getElementById("app").innerHTML = html;
+  bindMap(); renderDetail(); renderScenario();
+}
+
+function scenarioSets() {
+  var sc = SCENARIOS[state.scenario];
+  var cur = sc.steps[state.step].tool;
+  var prev = state.step > 0 ? sc.steps[state.step - 1].tool : null;
+  var done = {}, upcoming = {}, all = {};
+  sc.steps.forEach(function (st, i) {
+    all[st.tool] = true;
+    if (i < state.step) done[st.tool] = true;
+    if (i > state.step) upcoming[st.tool] = true;
+  });
+  return { cur: cur, prev: prev, done: done, upcoming: upcoming, all: all };
+}
+
+function applyMapState() {
+  var sel = byId[state.selected];
+  var linked = {};
+  sel.links.forEach(function (id) { linked[id] = true; });
+  var sets = state.scenarioMode ? scenarioSets() : null;
+  document.querySelectorAll(".node").forEach(function (el) {
+    var id = el.getAttribute("data-node"), n = byId[id];
+    el.classList.toggle("selected", id === state.selected);
+    el.setAttribute("aria-pressed", id === state.selected ? "true" : "false");
+    var badge = el.querySelector(".sc-badge");
+    if (sets) {
+      var isCur = id === sets.cur, isDone = !!sets.done[id] && !isCur;
+      el.classList.toggle("sc-current", isCur);
+      el.classList.toggle("sc-done", isDone);
+      el.classList.toggle("sc-upcoming", !!sets.upcoming[id] && !isCur && !isDone && id !== CENTER);
+      el.classList.toggle("sc-dim", !sets.all[id] && id !== CENTER);
+      el.classList.remove("dim");
+      el.classList.toggle("linked", id === sets.prev && !isCur);
+      if (badge) badge.textContent = isCur ? String(state.step + 1) : (isDone ? "\u2713" : "");
+    } else {
+      el.classList.remove("sc-current", "sc-done", "sc-upcoming", "sc-dim");
+      el.classList.toggle("linked", !!linked[id]);
+      var dim = false;
+      if (state.filter !== "all" && id !== CENTER && n.ring !== state.filter) dim = true;
+      if (state.selected === "foundation") {
+        if (id !== CENTER && !linked[id]) dim = true;
+      } else if (state.selected !== CENTER && id !== state.selected && !linked[id] && id !== CENTER) dim = true;
+      el.classList.toggle("dim", dim);
+      if (badge) badge.textContent = "";
+    }
+  });
+  var bar = document.getElementById("foundation-bar");
+  if (bar) {
+    bar.classList.toggle("selected", state.selected === "foundation");
+    bar.classList.toggle("sc-dim", !!sets);
+    bar.setAttribute("aria-pressed", state.selected === "foundation" ? "true" : "false");
+  }
+  var ring = document.getElementById("foundation-ring");
+  if (ring) ring.classList.toggle("sc-active", !!sets);
+  document.querySelectorAll(".link-line").forEach(function (el) {
+    var id = el.getAttribute("data-line");
+    var hot;
+    if (sets) {
+      hot = id === sets.cur || id === sets.prev;
+    } else {
+      hot = id === state.selected ||
+        (state.selected === CENTER && !!linked[id]) ||
+        (state.selected === "foundation" && !!linked[id]) ||
+        (state.selected !== CENTER && !!linked[id] && byId[id].ring === "engine");
+    }
+    el.classList.toggle("hot", !!hot);
+    el.classList.toggle("cold", !hot);
+  });
+  document.querySelectorAll("[data-filter]").forEach(function (el) {
+    el.setAttribute("aria-pressed", el.getAttribute("data-filter") === state.filter ? "true" : "false");
+  });
+  renderScenarioOverlay(sets);
+}
+
+function renderScenarioOverlay(sets) {
+  var g = document.getElementById("scenario-overlay");
+  if (!g) return;
+  if (!sets) { g.innerHTML = ""; return; }
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var curP = POS[sets.cur] || { x: 50, y: 50 };
+  var html = "";
+  function arc(a, b) {
+    var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+    var cx = mx + (50 - mx) * 0.45, cy = my + (50 - my) * 0.45;
+    return "M" + a.x + " " + a.y + " Q" + cx + " " + cy + " " + b.x + " " + b.y;
+  }
+  function flow(d, color, width) {
+    var out = '<path class="flow-line" d="' + d + '" stroke="' + color + '" stroke-width="' + width + '"></path>';
+    if (!reduced) {
+      out += '<circle r="1.15" fill="#f2b01e" stroke="#fff" stroke-width="0.35">' +
+        '<animateMotion dur="1.5s" repeatCount="indefinite" path="' + d + '"></animateMotion></circle>';
+    }
+    return out;
+  }
+  if (sets.prev && sets.prev !== sets.cur && POS[sets.prev]) {
+    html += flow(arc(POS[sets.prev], curP), byId[sets.prev].color, 0.85);
+  }
+  if (sets.cur !== CENTER) {
+    html += flow("M" + curP.x + " " + curP.y + " L50 50", byId[sets.cur].color, 1.15);
+  }
+  if (!reduced) {
+    html += '<circle cx="' + curP.x + '" cy="' + curP.y + '" r="4" fill="none" stroke="#f2b01e" stroke-width="0.55">' +
+      '<animate attributeName="r" values="3.5;8" dur="1.6s" repeatCount="indefinite"></animate>' +
+      '<animate attributeName="opacity" values="0.9;0" dur="1.6s" repeatCount="indefinite"></animate></circle>';
+  }
+  g.innerHTML = html;
+}
+
+function renderDetail() {
+  var L = state.lang, t = UI[L], n = byId[state.selected], d = n[L];
+  var cat = n.external ? t.cat.external : t.cat[n.ring];
+  var html = '<div class="d-head"><div class="d-tile" style="background:' + n.color + '">' + esc(n.mono) + '</div>' +
+    '<div><h3>' + esc(nodeName(n)) + '</h3>' +
+    '<span class="cat">' + esc(cat) + '</span></div></div>' +
+    '<p class="d-role">' + esc(d.role) + '</p><p>' + esc(d.desc) + '</p>' +
+    '<p class="d-label">' + esc(t.connectsTo) + '</p><div class="conn-chips">';
+  n.links.forEach(function (id) {
+    var m = byId[id];
+    html += '<button type="button" data-jump="' + id + '" style="--c:' + m.color + '"><i></i><span' +
+      (m.id === "foundation" ? "" : ' class="ltr"') + '>' + esc(nodeName(m)) + '</span></button>';
+  });
+  html += '</div><p class="d-label">' + esc(t.example) + '</p><div class="example">' + esc(d.example) + '</div>' +
+    '<p class="d-label">' + esc(t.benefit) + '</p><div class="benefit">' + esc(d.benefit) + '</div>';
+  document.getElementById("detail").innerHTML = html;
+  document.querySelectorAll("[data-jump]").forEach(function (el) {
+    el.addEventListener("click", function () { selectNode(el.getAttribute("data-jump"), true); });
+  });
+  applyMapState();
+}
+
+function selectNode(id, scroll) {
+  if (state.scenarioMode) exitScenario(false);
+  state.selected = id;
+  renderDetail();
+  if (scroll && window.innerWidth <= 920) {
+    document.getElementById("map").scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+}
+
+function bindMap() {
+  document.querySelectorAll(".node").forEach(function (el) {
+    el.addEventListener("click", function () { selectNode(el.getAttribute("data-node"), false); });
+  });
+  var bar = document.getElementById("foundation-bar");
+  if (bar) bar.addEventListener("click", function () { selectNode("foundation", false); });
+  document.querySelectorAll("[data-filter]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      if (state.scenarioMode) exitScenario(false);
+      state.filter = el.getAttribute("data-filter"); applyMapState();
+    });
+  });
+  document.querySelectorAll("[data-scenario]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      stopPlay();
+      state.scenario = parseInt(el.getAttribute("data-scenario"), 10);
+      state.step = 0;
+      document.querySelectorAll("[data-scenario]").forEach(function (b) {
+        b.setAttribute("aria-pressed", b === el ? "true" : "false");
+      });
+      activateScenario(true);
+    });
+  });
+}
+
+function renderScenario() {
+  var L = state.lang, t = UI[L], s = SCENARIOS[state.scenario];
+  var html = '<h3>' + esc(s[L].title) + '</h3><p class="sc-sub">' + esc(s[L].sub) + '</p>' +
+    '<div class="sc-show-row"><button type="button" class="btn primary" id="sc-show-map">' + esc(t.showOnMap) + '</button></div>' +
+    '<div class="steps" role="list">';
+  s.steps.forEach(function (st, i) {
+    var tool = byId[st.tool];
+    var cls = i === state.step ? "step active" : (i < state.step ? "step done" : "step");
+    html += '<button type="button" class="' + cls + '" data-step="' + i + '">' +
+      '<span class="num">' + (i < state.step ? "✓" : (i + 1)) + '</span><span class="s-body">' +
+      '<span class="tool-chip" style="--c:' + tool.color + '"><i></i><span class="ltr">' + esc(nodeName(tool)) + '</span></span>' +
+      '<p>' + esc(st[L]) + '</p></span></button>';
+  });
+  html += '</div><div class="sc-controls"><div class="nav-btns">' +
+    '<button type="button" class="btn" id="sc-prev"' + (state.step === 0 ? " disabled" : "") + '>' + esc(t.prev) + '</button>' +
+    '<button type="button" class="btn primary" id="sc-next"' + (state.step === s.steps.length - 1 ? " disabled" : "") + '>' + esc(t.next) + '</button>' +
+    '<button type="button" class="btn" id="sc-play">' + esc(state.playing ? t.pause : t.play) + '</button></div>' +
+    '<div class="dots" aria-hidden="true">';
+  s.steps.forEach(function (_, i) { html += '<i class="' + (i <= state.step ? "on" : "") + '"></i>'; });
+  html += '</div><span>' + esc(t.stepOf) + ' ' + (state.step + 1) + ' / ' + s.steps.length + '</span></div>';
+  document.getElementById("scenario-card").innerHTML = html;
+
+  document.querySelectorAll("[data-step]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      stopPlay();
+      state.step = parseInt(el.getAttribute("data-step"), 10);
+      activateScenario(false);
+    });
+  });
+  var showMap = document.getElementById("sc-show-map");
+  if (showMap) showMap.addEventListener("click", function () { activateScenario(true); });
+  var prev = document.getElementById("sc-prev"), next = document.getElementById("sc-next"), play = document.getElementById("sc-play");
+  prev.addEventListener("click", function () { stopPlay(); if (state.step > 0) { state.step--; activateScenario(false); } });
+  next.addEventListener("click", function () { stopPlay(); if (state.step < s.steps.length - 1) { state.step++; activateScenario(false); } });
+  play.addEventListener("click", function () {
+    if (state.playing) { stopPlay(true); }
+    else { activateScenario(true); startPlay(); }
+  });
+  applyMapState();
+  renderScenarioBar();
+}
+
+/* ---------- Scenario walkthrough mode: the main map follows the steps ---------- */
+function scrollToMap() {
+  /* Frame the picker and the map together: the scenario buttons stay visible
+     above the map while it moves. If both are already in view (the usual case
+     when a scenario button was just tapped), stay put instead of jumping. */
+  var picker = document.getElementById("scenario-picker");
+  var map = document.getElementById("map");
+  if (picker && map) {
+    var pr = picker.getBoundingClientRect(), mr = map.getBoundingClientRect();
+    var framed = pr.top >= -4 && pr.bottom > 0 &&
+      mr.top < window.innerHeight * 0.6 && mr.bottom > window.innerHeight * 0.45;
+    if (!framed) picker.scrollIntoView({ behavior: "smooth", block: "start" });
+  } else if (picker) {
+    picker.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+function activateScenario(scroll) {
+  state.scenarioMode = true;
+  state.selected = SCENARIOS[state.scenario].steps[state.step].tool;
+  renderDetail();
+  renderScenario();
+  if (scroll) scrollToMap();
+}
+function exitScenario(scrollBack) {
+  state.scenarioMode = false;
+  stopPlay();
+  renderScenario();
+  if (scrollBack) {
+    var card = document.getElementById("scenario-card");
+    if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+}
+function renderScenarioBar() {
+  var L = state.lang, t = UI[L], s = SCENARIOS[state.scenario];
+  var tool = byId[s.steps[state.step].tool];
+  var banner = document.getElementById("map-banner");
+  if (banner) {
+    banner.classList.toggle("on", state.scenarioMode);
+    banner.innerHTML = state.scenarioMode
+      ? '<span>' + esc(t.nowOnMap) + ' ' + esc(s[L].title) + ' \u00b7 ' + esc(t.stepOf) + ' ' + (state.step + 1) + '/' + s.steps.length + '</span>' +
+        '<span class="mb-tool ltr">' + esc(nodeName(tool)) + '</span>'
+      : "";
+  }
+  var barEl = document.getElementById("sc-bar");
+  if (!barEl) return;
+  barEl.classList.toggle("on", state.scenarioMode);
+  document.body.classList.toggle("sc-mode", state.scenarioMode);
+  if (!state.scenarioMode) { barEl.innerHTML = ""; return; }
+  barEl.innerHTML = '<div class="sc-bar-inner">' +
+    '<div class="sc-bar-top"><span class="sc-bar-title">' + esc(s[L].title) + '</span>' +
+    '<span class="sc-bar-tool ltr">' + esc(nodeName(tool)) + '</span>' +
+    '<span class="sc-bar-count">' + esc(t.stepOf) + ' ' + (state.step + 1) + ' / ' + s.steps.length + '</span></div>' +
+    '<p class="sc-bar-text">' + esc(s.steps[state.step][L]) + '</p>' +
+    '<div class="sc-bar-btns">' +
+    '<button type="button" class="btn" id="bar-prev"' + (state.step === 0 ? " disabled" : "") + '>' + esc(t.prev) + '</button>' +
+    '<button type="button" class="btn primary" id="bar-next"' + (state.step === s.steps.length - 1 ? " disabled" : "") + '>' + esc(t.next) + '</button>' +
+    '<button type="button" class="btn" id="bar-play">' + esc(state.playing ? t.pause : t.play) + '</button>' +
+    '<span class="spacer"></span>' +
+    '<button type="button" class="btn" id="bar-map">' + esc(t.mapJump) + '</button>' +
+    '<button type="button" class="btn" id="bar-exit">' + esc(t.exitShow) + '</button>' +
+    '</div></div>';
+  document.getElementById("bar-prev").addEventListener("click", function () {
+    stopPlay(); if (state.step > 0) { state.step--; activateScenario(false); }
+  });
+  document.getElementById("bar-next").addEventListener("click", function () {
+    stopPlay(); if (state.step < s.steps.length - 1) { state.step++; activateScenario(false); }
+  });
+  document.getElementById("bar-play").addEventListener("click", function () {
+    if (state.playing) { stopPlay(true); } else { scrollToMap(); startPlay(); }
+  });
+  document.getElementById("bar-map").addEventListener("click", scrollToMap);
+  document.getElementById("bar-exit").addEventListener("click", function () { exitScenario(true); });
+}
+
+function startPlay() {
+  var s = SCENARIOS[state.scenario];
+  if (state.step >= s.steps.length - 1) state.step = 0;
+  state.playing = true;
+  state.scenarioMode = true;
+  state.selected = SCENARIOS[state.scenario].steps[state.step].tool;
+  renderDetail();
+  renderScenario();
+  state.timer = setInterval(function () {
+    var sc = SCENARIOS[state.scenario];
+    if (state.step >= sc.steps.length - 1) { stopPlay(true); return; }
+    state.step++;
+    activateScenario(false);
+  }, 2600);
+}
+function stopPlay(rerender) {
+  if (state.timer) { clearInterval(state.timer); state.timer = null; }
+  if (state.playing) { state.playing = false; if (rerender) renderScenario(); }
+}
+
+/* Language toggle (radios also drive the CSS-only static copy) */
+function setLang(lang, updateHash) {
+  stopPlay();
+  state.lang = lang;
+  document.getElementById(lang === "en" ? "lang-en" : "lang-ar").checked = true;
+  render();
+  if (updateHash && history.replaceState) history.replaceState(null, "", "#" + lang);
+}
+document.getElementById("lang-ar").addEventListener("change", function () { setLang("ar", true); });
+document.getElementById("lang-en").addEventListener("change", function () { setLang("en", true); });
+
+if (location.hash === "#en") setLang("en", false);
+else render();
+</script>
+</body>
+</html>
