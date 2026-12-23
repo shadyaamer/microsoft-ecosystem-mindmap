@@ -1065,18 +1065,23 @@ SCENARIOS.push(
     { tool: "sharepoint", ar: "لكل إدارة صفحة بالقالب نفسه، والبحث يشمل الصفحات والسياسات.", en: "Each department has a page with the same layout, and search covers the pages and policies." },
     { tool: "dynamics365", ar: "تأتي حالة الموردين والعملاء من Dynamics 365.", en: "Supplier and customer status comes from Dynamics 365." },
     { tool: "powerautomate", also: ["lists"], ar: "تُنسخ الحالة إلى قائمة للعرض فقط: بتصدير أسبوعي في البداية، ثم بـFlow إذا كان الترخيص متاحاً.", en: "The status is copied to a display-only list: a weekly export at first, then a flow if the licence is available." },
-    { tool: "copilotstudio", also: ["sharepoint"], ar: "إضافة اختيارية: مساعد يجيب من الصفحات نفسها بصلاحيات كل موظف، بعد تنظيف المحتوى.", en: "Optional: an assistant answers from the same pages under each employee's permissions, once the content is clean." } ] }
+    { tool: "copilotstudio", also: ["sharepoint"], ar: "إضافة اختيارية: مساعد يجيب من الصفحات نفسها بصلاحيات كل موظف، بعد تنظيف المحتوى.", en: "Optional: an assistant answers from the same pages under each employee's permissions, once the content is clean." } ] },
+  { form: "dash", portal: true, ar: { title: "لوحة الإدارة", sub: "أين تتعطل الطلبات، وكم يستغرق القرار." }, en: { title: "Management dashboard", sub: "Where requests get stuck, and how long decisions take." }, steps: [
+    { tool: "lists", ar: "كل طلب في السجل له تاريخ إرسال وتاريخ لكل قرار، فلا يجمع أحد الأرقام يدوياً.", en: "Every request in the log has a sent date and a date for each decision, so nobody collects the figures by hand." },
+    { tool: "powerbi", from: ["lists"], ar: "تحسب اللوحة المعلّق والمتأخر ومتوسط وقت القرار ومكان التعطل.", en: "The dashboard calculates pending and overdue requests, the average time to a decision, and where requests get stuck." },
+    { tool: "powerautomate", also: ["lists"], ar: "يراجع Flow مجدول الطلبات المعلّقة كل يوم: تذكير بعد يومين، وانتقال إلى البديل بعد أربعة.", en: "A scheduled flow checks pending requests every day: a reminder after two days, and a move to the substitute after four." },
+    { tool: "teams", ar: "تظهر اللوحة للإدارة داخل Teams. كل من يشاهدها يحتاج إلى ترخيص Power BI مناسب.", en: "Management opens the dashboard inside Teams. Everyone who views it needs a suitable Power BI licence." } ] }
 );
-var PORTAL_ORDER = ["newhire", "leave", "exit", "expense", "purchase", "vendor", "release", "support", "access", "asset", "policy", "read", "feedback", "guide"];
+var PORTAL_ORDER = ["newhire", "leave", "exit", "expense", "purchase", "vendor", "release", "support", "access", "asset", "policy", "read", "feedback", "guide", "dash"];
 var PT = {
   ar: { front: "بوابة الطلبات", frontSub: "ما يراه الموظف", back: "خريطة الأدوات", backSub: "ما يحدث خلف الشاشة", here: "أنت هنا", pair: "صفحتان تكمل إحداهما الأخرى",
     title: "خلف كل نموذج في بوابة الطلبات", sub: "لكل نموذج في البوابة مسار هنا. اعرضه على الخريطة خطوة بخطوة، أو افتح النموذج نفسه وجرّبه.",
-    show: "اعرضه على الخريطة", open: "افتح النموذج", openHub: "افتح بنك المعلومات", jump: "سيناريوهات أخرى: كل النماذج وبنك المعلومات", d365: "يصل إلى القلب", noD365: "دون ERP",
+    show: "اعرضه على الخريطة", open: "افتح النموذج", openHub: "افتح بنك المعلومات", openDash: "افتح لوحة الإدارة", jump: "سيناريوهات أخرى: كل النماذج وبنك المعلومات ولوحة الإدارة", d365: "يصل إلى القلب", noD365: "دون ERP",
     buildTitle: "خطوات بناء بوابة الطلبات", buildSub: "الترتيب المقترح لبناء البوابة بالأدوات الموجودة على الخريطة.",
     lic: "يعمل بالأدوات القياسية: Forms وLists وSharePoint وApprovals في Teams. الربط التلقائي بين Power Automate وDynamics 365 يحتاج إلى ترخيص Premium، ويمكنك أن تبدأ من دونه بالإدخال اليدوي أو التصدير الأسبوعي." },
   en: { front: "Request portal", frontSub: "What the employee sees", back: "Tools map", backSub: "What happens behind the screen", here: "You are here", pair: "Two pages that complete each other",
     title: "Behind each form in the request portal", sub: "Every form in the portal has a route here. Show it on the map step by step, or open the form itself and try it.",
-    show: "Show on the map", open: "Open the form", openHub: "Open the knowledge hub", jump: "More scenarios: all the forms and the knowledge hub", d365: "Reaches the heart", noD365: "No ERP needed",
+    show: "Show on the map", open: "Open the form", openHub: "Open the knowledge hub", openDash: "Open the dashboard", jump: "More scenarios: all the forms, the knowledge hub and the dashboard", d365: "Reaches the heart", noD365: "No ERP needed",
     buildTitle: "How to build the request portal", buildSub: "A suggested order for building the portal with the tools on this map.",
     lic: "Works with the standard tools: Forms, Lists, SharePoint and Approvals in Teams. An automatic Power Automate connection to Dynamics 365 needs a Premium licence; you can start without it, using manual entry or a weekly export." }
 };
@@ -1099,7 +1104,7 @@ function portalHtml() {
     var i = formIndex(id), s = SCENARIOS[i], seen = {}, chips = "";
     s.steps.forEach(function (st) { [st.tool].concat(st.also || []).forEach(function (x) { if (seen[x]) return; seen[x] = true; chips += '<span style="--c:' + byId[x].color + '"><i></i>' + esc(nodeName(byId[x])) + '</span>'; }); });
     html += '<article class="portal-card"><h3>' + esc(s[L].title) + '</h3><p>' + esc(s[L].sub) + '</p><div class="portal-tools ltr">' + chips + '</div>' +
-      '<div class="portal-acts"><button type="button" class="btn primary" data-form="' + id + '">' + esc(p.show) + '</button><a class="btn" href="' + portalLink(id) + '">' + esc(id === "guide" ? p.openHub : p.open) + '</a></div></article>';
+      '<div class="portal-acts"><button type="button" class="btn primary" data-form="' + id + '">' + esc(p.show) + '</button><a class="btn" href="' + portalLink(id) + '">' + esc(id === "guide" ? p.openHub : id === "dash" ? p.openDash : p.open) + '</a></div></article>';
   });
   html += '</div></section><section id="build"><div class="sec-head"><h2>' + esc(p.buildTitle) + '</h2><p>' + esc(p.buildSub) + '</p></div><ol class="start">';
   BUILD.forEach(function (b, i) { html += '<li class="benefit-card"><div class="b-num">' + (i + 1) + '</div><h3>' + esc(b[L].t) + '</h3><p>' + esc(b[L].d) + '</p></li>'; });
@@ -1465,7 +1470,7 @@ function renderScenario() {
   var L = state.lang, t = UI[L], s = SCENARIOS[state.scenario];
   var html = '<h3>' + esc(s[L].title) + '</h3><p class="sc-sub">' + esc(s[L].sub) + '</p>' +
     '<div class="sc-show-row"><button type="button" class="btn primary" id="sc-show-map">' + esc(t.showOnMap) + '</button>' +
-    (s.form ? '<a class="btn" href="' + portalLink(s.form) + '">' + esc(s.form === "guide" ? PT[L].openHub : PT[L].open) + '</a>' : '') + '</div>' +
+    (s.form ? '<a class="btn" href="' + portalLink(s.form) + '">' + esc(s.form === "guide" ? PT[L].openHub : s.form === "dash" ? PT[L].openDash : PT[L].open) + '</a>' : '') + '</div>' +
     '<div class="steps" role="list">';
   s.steps.forEach(function (st, i) {
     var tool = byId[st.tool];
