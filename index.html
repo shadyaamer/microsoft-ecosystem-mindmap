@@ -283,6 +283,31 @@
   footer .f-brand{font-weight:800;color:var(--ink);font-size:1.05rem}
   footer p{margin:4px 0;font-size:.92rem}
 
+  /* ---------- Pair with the request portal (front end) ---------- */
+  .pair{display:flex;align-items:stretch;justify-content:center;gap:10px;margin:18px auto 0;max-width:760px}
+  .pair>a,.pair-here{flex:1 1 0;min-width:0;border-radius:16px;padding:10px 18px;text-align:center;border:2px solid var(--navy2);line-height:1.5}
+  .pair>a{background:var(--surface);color:var(--ink);text-decoration:none}
+  .pair>a:hover{border-color:var(--gold)}
+  .pair>a b{text-decoration:underline;text-underline-offset:4px}
+  .pair-here{background:var(--navy);border-color:var(--navy);color:#fff}
+  .pair b{display:block;font-size:1.05rem}
+  .pair a>span,.pair-here>span{font-size:.9rem;opacity:.9}
+  .pair-mid{align-self:center;font-size:1.4rem;font-weight:800;color:var(--muted)}
+  .portal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:14px}
+  .portal-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column}
+  .portal-card h3{margin:0;font-size:1.1rem}
+  .portal-card p{margin:2px 0 10px;color:var(--muted);font-size:.95rem;line-height:1.6}
+  .portal-tools{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.88rem;font-weight:700;margin-bottom:14px}
+  .portal-tools span{display:inline-flex;align-items:center;gap:6px}
+  .portal-tools i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+  .portal-acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+  .portal-acts .btn,.sc-show-row .btn{padding:7px 16px;font-size:.93rem}
+  a.btn{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:2.75rem}
+  .portal-lic{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:14px 20px;margin:14px 0 0}
+  .sc-jump{flex-basis:100%;color:#fff;font-weight:700;font-size:.93rem;text-underline-offset:4px;padding:4px 0}
+  .sc-show-row{flex-wrap:wrap;gap:8px}
+  @media (max-width:640px){ .pair{gap:6px;margin-top:12px} .pair>a,.pair-here{padding:8px 10px} .pair a>span,.pair-here>span{font-size:.82rem} .pair-mid{font-size:1.1rem} }
+
   /* ---------- No-JS fallback ---------- */
   .app{display:none}
   .js .app{display:block}
@@ -402,6 +427,7 @@
       <label><input type="radio" name="lang" id="lang-ar" checked>العربية</label>
       <label><input type="radio" name="lang" id="lang-en">English</label>
     </div>
+    <div id="pair"></div>
   </header>
 
   <!-- Interactive app (rendered by JavaScript) -->
@@ -410,6 +436,7 @@
   <!-- Static fallback: readable without JavaScript, in both languages -->
   <div class="fallback">
     <div class="fb-ar" dir="rtl">
+      <p><a href="https://shadyaamer.github.io/Automation/#ar">بوابة الطلبات</a>: الصفحة المكملة، اللي الموظف بيشوفه. والخريطة دي بتوضح اللي بيحصل خلف الشاشة.</p>
       <h2>الفكرة باختصار</h2>
       <p>في المنتصف Dynamics 365: قلب العمليات — المالية والمبيعات والمخزون والموارد البشرية. وحوله طبقة «الأساس المشترك» اللي بتربطه بكل شيء: هوية موحدة (Entra ID)، وبيانات في SharePoint وDataverse، وConnectors جاهزة — زي شجرة الحسابات في نظام ERP: لغة مشتركة تفهمها كل الوحدات. ثم خمس أدوات محرّكة، وحولها تطبيقات Microsoft 365 اليومية، بعضها بيتصل بالقلب مباشرة والباقي بيوصل له عن طريقها.</p>
       <h2>الأدوات المحرّكة</h2>
@@ -449,6 +476,7 @@
       </ul>
     </div>
     <div class="fb-en" dir="ltr">
+      <p><a href="https://shadyaamer.github.io/Automation/#en">Request portal</a>: the companion page, showing what the employee sees. This map shows what happens behind the screen.</p>
       <h2>The idea in short</h2>
       <p>At the centre sits Dynamics 365: the heart of operations — finance, sales, inventory and HR. Around it, the “shared foundation” layer connecting it to everything: one identity (Entra ID), data in SharePoint and Dataverse, and ready-made connectors — like the Chart of Accounts in an ERP: a common language every module understands. Then five engine tools, and around them the everyday Microsoft 365 apps: some connect to the heart directly, the rest reach it through them.</p>
       <h2>The engine tools</h2>
@@ -959,6 +987,130 @@ var START = [
   { ar: { t: "جرّب مع فريق واحد وقِس تاني", d: "الفرق بين الرقمين هو اللي هيقنع الإدارة بالخطوة الجاية." }, en: { t: "Pilot with one team, measure again", d: "The gap between the two numbers is what convinces management." } }
 ];
 
+/* ---------- Behind the request portal: the front end is the Automation page, this map is its back end ----------
+   form: the id of the form in the portal (also this page's hash, e.g. #en-expense) */
+var PORTAL_URL = "https://shadyaamer.github.io/Automation/";
+SCENARIOS[0].form = "leave"; SCENARIOS[3].form = "support";
+SCENARIOS.push(
+  { form: "newhire", portal: true, ar: { title: "موظف جديد", sub: "فورم واحد من HR، ومهمة لكل إدارة في نفس اللحظة." }, en: { title: "New employee", sub: "One form from HR, and a task for each department at the same moment." }, steps: [
+    { tool: "forms", ar: "HR يملا بيانات الموظف واحتياجاته مرة واحدة. الراتب والبطاقة المدنية مش هنا؛ مكانهم ملف HR المقفول.", en: "HR enters the employee's details and needs once. Salary and civil ID are not here; they belong in the restricted HR file." },
+    { tool: "powerautomate", also: ["lists"], ar: "Flow يسجل الطلب في قائمة «الموظفين الجدد»، ويقرا الاحتياجات المختارة.", en: "A flow records the request in the “New employees” list and reads the selected needs." },
+    { tool: "planner", ar: "مهمة تتفتح لكل إدارة معنية بس: IT والإدارية والرواتب والمدير، وكلها قبل يوم المباشرة.", en: "A task opens only for the departments involved: IT, admin, payroll and the manager, all due before the start date." },
+    { tool: "dynamics365", ar: "الرواتب تفتح ملف الموظف في Dynamics 365، ورقمه يرجع للقائمة ويربط كل الأنظمة.", en: "Payroll creates the employee record in Dynamics 365, and its number goes back to the list to link every system." },
+    { tool: "teams", ar: "لما كل المهام تتقفل، HR والمدير يوصلهم إن كل حاجة جاهزة.", en: "When every task is closed, HR and the manager are told that everything is ready." } ] },
+  { form: "exit", portal: true, ar: { title: "نهاية الخدمة", sub: "نفس فكرة التعيين بالعكس: قفل حسابات واسترجاع عهدة." }, en: { title: "Leaving the company", sub: "The new-hire idea in reverse: close accounts and collect equipment." }, steps: [
+    { tool: "forms", ar: "HR يسجل آخر يوم عمل والعهدة الموجودة مع الموظف.", en: "HR records the last working day and the equipment the employee holds." },
+    { tool: "powerautomate", also: ["lists"], ar: "Flow يراجع سجل الأجهزة ويضيف أي عهدة ناقصة للطلب.", en: "A flow checks the device register and adds any missing equipment to the request." },
+    { tool: "planner", ar: "مهام مع بعض: قفل الحسابات، استلام العهدة، والتسوية المالية.", en: "Tasks start together: close accounts, collect equipment, and prepare the settlement." },
+    { tool: "dynamics365", ar: "التسوية النهائية تتعمل في Dynamics 365 بعد ما باقي المهام تخلص.", en: "The final settlement is made in Dynamics 365 after the other tasks are complete." },
+    { tool: "teams", ar: "HR يوصله إن الملف اتقفل، وكل خطوة متسجلة بمين وإمتى.", en: "HR is told the file is closed, with who and when recorded for every step." } ] },
+  { form: "expense", portal: true, ar: { title: "مصروفات أو سلفة", sub: "من صورة الفاتورة للقيد والصرف." }, en: { title: "Expense or advance", sub: "From a photo of the receipt to the entry and payment." }, steps: [
+    { tool: "powerapps", ar: "الموظف يكتب المبلغ ويصور الفاتورة. Power Apps أنسب هنا لأن الحقول بتتغير حسب نوع الطلب.", en: "The employee enters the amount and photographs the receipt. Power Apps suits this form because its fields change with the request type." },
+    { tool: "sharepoint", ar: "الفاتورة تتحفظ في مكتبة مستندات باسم رقم الطلب.", en: "The receipt is saved in a document library under the request number." },
+    { tool: "powerautomate", ar: "Flow يقرا الموافقين من جدول الصلاحيات: المدير الأول، ثم المالية.", en: "A flow reads the approvers from the authority table: the manager first, then finance." },
+    { tool: "teams", ar: "كل موافق يرد من Teams ومعاه صورة الفاتورة.", en: "Each approver answers in Teams, with the receipt in view." },
+    { tool: "dynamics365", ar: "القيد والصرف يتسجلوا في Dynamics 365.", en: "The entry and payment are recorded in Dynamics 365." },
+    { tool: "outlook", ar: "الموظف يوصله تأكيد الصرف.", en: "The employee gets confirmation of the payment." } ] },
+  { form: "purchase", portal: true, ar: { title: "طلب شراء", sub: "البوابة باب الدخول بس؛ الطلب نفسه بيتعمل جوه Dynamics 365." }, en: { title: "Purchase request", sub: "The portal is only the entrance; the request itself is made inside Dynamics 365." }, steps: [
+    { tool: "sharepoint", ar: "الموظف يفتح «طلب شراء» من البوابة، فيتنقل للشاشة الرسمية في النظام.", en: "The employee opens “Purchase request” in the portal and is taken to the official screen in the system." },
+    { tool: "dynamics365", ar: "الطلب يتسجل في Dynamics 365. المورد الموقوف النظام نفسه يمنعه.", en: "The request is recorded in Dynamics 365. The system itself stops a supplier that is on hold." },
+    { tool: "dynamics365", ar: "الموافقات تمشي بـ workflow النظام حسب حدود المبالغ، من غير نسخة تانية بره.", en: "Approvals follow the system's own workflow and amount limits, with no second copy outside it." },
+    { tool: "powerautomate", also: ["teams"], ar: "Flow اختياري يبعت تنبيه للموافق في Teams ومعاه لينك الطلب.", en: "An optional flow alerts the approver in Teams with a link to the request." },
+    { tool: "dynamics365", ar: "أمر الشراء والاستلام يتسجلوا في نفس المكان.", en: "The purchase order and the receipt are recorded in the same place." } ] },
+  { form: "vendor", portal: true, ar: { title: "مورد جديد", sub: "مستندات ومراجعتين قبل ما المورد يتفتح في النظام." }, en: { title: "New supplier", sub: "Documents and two reviews before the supplier is created in the system." }, steps: [
+    { tool: "forms", ar: "المشتريات تملا بيانات الشركة وترفق السجل التجاري.", en: "Purchasing enters the company details and attaches the trade licence." },
+    { tool: "powerautomate", also: ["sharepoint"], ar: "Flow يحفظ المستندات في SharePoint ويبدأ الموافقات بالترتيب.", en: "A flow saves the documents in SharePoint and starts the approvals in order." },
+    { tool: "teams", ar: "المشتريات توافق، ثم المالية بعد ما تتأكد من بيانات البنك بمكالمة على رقم معروف.", en: "Purchasing approves, then finance, after confirming the bank details by calling a known number." },
+    { tool: "dynamics365", ar: "المالية تفتح المورد في Dynamics 365.", en: "Finance creates the supplier in Dynamics 365." },
+    { tool: "lists", ar: "المورد يظهر في قائمة «مع من نتعامل؟» في بنك المعلومات مع أول تحديث.", en: "The supplier appears under “Who can we deal with?” in the knowledge hub at the next update." } ] },
+  { form: "release", portal: true, ar: { title: "رفع إيقاف", sub: "الحالة بتتغير في النظام، مش في القائمة." }, en: { title: "Release a hold", sub: "The status changes in the system, not in the list." }, steps: [
+    { tool: "forms", ar: "المشتريات أو المبيعات تكتب إيه اللي اتغير وترفق المستند.", en: "Purchasing or sales explains what has changed and attaches the document." },
+    { tool: "teams", ar: "المالية تراجع سبب الإيقاف وتقرر.", en: "Finance reviews the reason for the hold and decides." },
+    { tool: "dynamics365", ar: "المالية تغيّر حالة المورد أو العميل في Dynamics 365.", en: "Finance changes the supplier or customer status in Dynamics 365." },
+    { tool: "powerautomate", also: ["lists"], ar: "Flow يحدّث القائمة اللي بيشوفها الموظفين، من غير سبب الإيقاف.", en: "A flow updates the list employees see, without the reason for the hold." },
+    { tool: "outlook", ar: "مقدم الطلب يوصله إن التعامل بقى مسموح.", en: "The requester is told they can deal with the company again." } ] },
+  { form: "access", portal: true, ar: { title: "صلاحية نظام", sub: "مين طلب، ومين وافق، وإمتى تنتهي." }, en: { title: "System access", sub: "Who asked, who approved, and when it ends." }, steps: [
+    { tool: "powerapps", ar: "الموظف يختار النظام ونوع الصلاحية والمدة.", en: "The employee picks the system, the access type and the duration." },
+    { tool: "lists", ar: "الطلب يتسجل في سجل الصلاحيات، وده دليل المراجعة بعد كده.", en: "The request is saved in the access log, which later serves as audit evidence." },
+    { tool: "powerautomate", also: ["teams"], ar: "المدير يوافق، ثم مالك النظام.", en: "The manager approves, then the system owner." },
+    { tool: "dynamics365", ar: "IT يضيف الدور في Dynamics 365. تطبيقات Microsoft 365 صلاحياتها بمجموعات Entra ID.", en: "IT adds the role in Dynamics 365. Access to Microsoft 365 apps uses Entra ID groups." },
+    { tool: "powerautomate", also: ["planner"], ar: "الصلاحية المؤقتة تفتح مهمة لـ IT في يوم الانتهاء علشان تتقفل.", en: "Temporary access opens a task for IT on its end date, so it gets closed." } ] },
+  { form: "asset", portal: true, ar: { title: "استلام جهاز", sub: "سجل واحد لكل جهاز وعند مين." }, en: { title: "Device handover", sub: "One record for each device and who holds it." }, steps: [
+    { tool: "powerapps", ar: "IT يختار الموظف والجهاز ويكتب الرقم التسلسلي من الموبايل.", en: "IT picks the employee and device and enters the serial number on a phone." },
+    { tool: "powerautomate", also: ["teams"], ar: "الموظف يوصله طلب في Teams يأكد الاستلام.", en: "The employee gets a request in Teams to confirm receipt." },
+    { tool: "lists", ar: "سجل الأجهزة يتحدث باسم صاحب الجهاز والتاريخ.", en: "The device register is updated with the holder and the date." },
+    { tool: "dynamics365", ar: "لو الجهاز أصل ثابت، رقمه في السجل هو نفس رقم الأصل في Dynamics 365.", en: "If the device is a fixed asset, the register uses its asset number from Dynamics 365." } ] },
+  { form: "policy", portal: true, ar: { title: "نشر سياسة", sub: "نسخة واحدة معتمدة، والقديمة محفوظة." }, en: { title: "Publish a policy", sub: "One approved version, with the old one kept." }, steps: [
+    { tool: "sharepoint", ar: "الإدارة ترفع المسودة في مكتبة السياسات.", en: "The department uploads the draft to the policy library." },
+    { tool: "powerautomate", also: ["teams"], ar: "Flow يطلب اعتماد الإدارة العليا.", en: "A flow asks senior management for approval." },
+    { tool: "sharepoint", ar: "النسخة المعتمدة تتنشر، والقديمة تفضل في سجل الإصدارات.", en: "The approved version is published, and the old one stays in the version history." },
+    { tool: "teams", ar: "إعلان للموظفين بالتغيير، ومعاه لينك تأكيد القراءة.", en: "Employees are told what changed, with a link to confirm they have read it." } ] },
+  { form: "read", portal: true, ar: { title: "تأكيد قراءة سياسة", sub: "سؤال سريع وإقرار، وكشف باللي لسه ما قراش." }, en: { title: "Confirm reading a policy", sub: "A quick question and a confirmation, plus a list of who has not read it." }, steps: [
+    { tool: "teams", ar: "الموظف يوصله لينك السياسة والفورم.", en: "The employee receives a link to the policy and the form." },
+    { tool: "forms", ar: "يجاوب على سؤال قصير ويأكد القراءة.", en: "They answer a short question and confirm they have read it." },
+    { tool: "powerautomate", also: ["lists"], ar: "Flow يسجل الاسم والتاريخ ورقم الإصدار، ويفكّر اللي لسه ما ردش.", en: "A flow records the name, date and version, and reminds those who have not answered." },
+    { tool: "powerbi", from: ["lists"], ar: "HR يشوف نسبة القراءة لكل إدارة.", en: "HR sees the reading rate for each department." } ] },
+  { form: "feedback", portal: true, ar: { title: "رأي الموظف الجديد", sub: "بيتبعت لوحده بعد أول شهر." }, en: { title: "New employee feedback", sub: "Sent by itself after the first month." }, steps: [
+    { tool: "lists", ar: "تاريخ المباشرة موجود من فورم الموظف الجديد.", en: "The start date is already there from the new employee form." },
+    { tool: "powerautomate", also: ["outlook"], ar: "Flow مجدول يبعت الفورم بعد 30 يوم من التاريخ ده.", en: "A scheduled flow sends the form 30 days after that date." },
+    { tool: "forms", ar: "الموظف يجاوب في دقيقة.", en: "The employee answers in a minute." },
+    { tool: "teams", ar: "HR يوصله تنبيه لو الرد محتاج متابعة.", en: "HR is alerted if an answer needs follow-up." } ] },
+  { form: "guide", portal: true, ar: { title: "بنك المعلومات", sub: "السؤال والإجابة وحالة الموردين من مصدر واحد." }, en: { title: "Knowledge hub", sub: "Questions, answers and supplier status from one source." }, steps: [
+    { tool: "sharepoint", ar: "كل إدارة ليها صفحة بنفس القالب، والبحث بيدور في الصفحات والسياسات.", en: "Each department has a page with the same layout, and search covers the pages and policies." },
+    { tool: "dynamics365", ar: "حالة الموردين والعملاء مصدرها Dynamics 365.", en: "Supplier and customer status comes from Dynamics 365." },
+    { tool: "powerautomate", also: ["lists"], ar: "الحالة تتنسخ لقائمة للعرض بس: بتصدير أسبوعي في البداية، ثم Flow لو الترخيص متاح.", en: "The status is copied to a display-only list: a weekly export at first, then a flow if the licence is available." },
+    { tool: "copilotstudio", also: ["sharepoint"], ar: "إضافة اختيارية: مساعد يجاوب من نفس الصفحات بصلاحيات كل موظف، بعد ما المحتوى ينضف.", en: "Optional: an assistant answers from the same pages under each employee's permissions, once the content is clean." } ] }
+);
+var PORTAL_ORDER = ["newhire", "leave", "exit", "expense", "purchase", "vendor", "release", "support", "access", "asset", "policy", "read", "feedback", "guide"];
+var PT = {
+  ar: { front: "بوابة الطلبات", frontSub: "اللي الموظف بيشوفه", back: "خريطة الأدوات", backSub: "اللي بيحصل خلف الشاشة", here: "إنت هنا", pair: "الصفحتين بيكملوا بعض",
+    title: "خلف كل نموذج في بوابة الطلبات", sub: "كل نموذج في البوابة ليه مسار هنا. اعرضه على الخريطة خطوة بخطوة، أو افتح النموذج نفسه وجرّبه.",
+    show: "اعرضه على الخريطة", open: "افتح النموذج", openHub: "افتح بنك المعلومات", jump: "وكل نماذج بوابة الطلبات الـ 13", d365: "يوصل للقلب", noD365: "من غير ERP",
+    buildTitle: "خطوات بناء بوابة الطلبات", buildSub: "الترتيب المقترح لتنفيذ البوابة بالأدوات اللي على الخريطة.",
+    lic: "يشتغل بالأدوات القياسية: Forms وLists وSharePoint وApprovals في Teams. الربط الأوتوماتيك مع Dynamics 365 من Power Automate محتاج ترخيص Premium؛ ممكن تبدأ من غيره بالإدخال اليدوي أو التصدير الأسبوعي." },
+  en: { front: "Request portal", frontSub: "What the employee sees", back: "Tools map", backSub: "What happens behind the screen", here: "You are here", pair: "Two pages that complete each other",
+    title: "Behind each form in the request portal", sub: "Every form in the portal has a route here. Show it on the map step by step, or open the form itself and try it.",
+    show: "Show on the map", open: "Open the form", openHub: "Open the knowledge hub", jump: "And all 13 forms from the request portal", d365: "Reaches the heart", noD365: "No ERP needed",
+    buildTitle: "How to build the request portal", buildSub: "A suggested order for building the portal with the tools on this map.",
+    lic: "Works with the standard tools: Forms, Lists, SharePoint and Approvals in Teams. An automatic Power Automate connection to Dynamics 365 needs a Premium licence; you can start without it, using manual entry or a weekly export." }
+};
+var BUILD = [
+  { ar: { t: "موقع البوابة", d: "موقع SharePoint فيه صفحة الطلبات وصفحة لكل إدارة، ويتضاف كـ tab في Teams." }, en: { t: "The portal site", d: "A SharePoint site with the requests page and a page for each department, added as a tab in Teams." } },
+  { ar: { t: "سجل الطلبات", d: "قائمة في Lists: رقم الطلب، النوع، مقدم الطلب، الشركة، الحالة، عند مين دلوقتي، والتواريخ." }, en: { t: "The request log", d: "A list in Lists: request number, type, requester, company, status, who has it now, and dates." } },
+  { ar: { t: "جدول الصلاحيات", d: "قائمة تانية: نوع الطلب والشركة وحد المبلغ والموافق وبديله. الـ Flow يقرا منها، فالتغيير يبقى من غير تعديل برمجي." }, en: { t: "The authority table", d: "A second list: request type, company, amount limit, approver and substitute. Flows read from it, so a change needs no flow edits." } },
+  { ar: { t: "النماذج", d: "Forms للطلبات البسيطة، وPower Apps لما الحقول تتغير أو فيه حسابات، زي المصروفات والصلاحيات." }, en: { t: "The forms", d: "Forms for simple requests, and Power Apps when fields change or need calculations, such as expenses and access." } },
+  { ar: { t: "الـ Flows", d: "نفس القالب لكل نموذج: سجّل، اطلب الموافقة، نفّذ، بلّغ. تذكير بعد يومين وتصعيد بعد أربعة. تشغيلة الـ Flow أقصاها 30 يوم، فالطلب الأطول يتقسم على اتنين." }, en: { t: "The flows", d: "The same pattern for every form: record, approve, carry out, notify. Remind after two days and escalate after four. A flow run lasts 30 days at most, so longer requests are split in two." } },
+  { ar: { t: "الربط بالقلب", d: "ابدأ بإدخال يدوي أو تصدير أسبوعي من Dynamics 365. بعد ما الاستخدام يثبت، اربط بالأحداث (Business events) من خلال موصّل Premium." }, en: { t: "The link to the heart", d: "Start with manual entry or a weekly export from Dynamics 365. Once usage is proven, connect through business events and the Premium connector." } },
+  { ar: { t: "تجربة ومتابعة", d: "شركة واحدة ونموذج واحد الأول. الـ Flows تبقى باسم حساب خدمة، ولوحة Power BI تعرض المتأخر عند مين." }, en: { t: "Pilot and follow-up", d: "Start with one company and one form. Flows belong to a service account, and a Power BI dashboard shows who is holding late requests." } }
+];
+WARNINGS.splice(1, 0, { ar: { t: "ربط Power Automate بـ Dynamics 365", d: "موصّل Finance & Operations نوعه Premium. الترخيص بيتحسب على صاحب الـ Flow أو برخصة Process، والموافقين نفسهم مش محتاجين Premium. وحساب واحد مشترك لناس كتير مش مطابق للترخيص." },
+  en: { t: "Connecting Power Automate to Dynamics 365", d: "The Finance & Operations connector is Premium. The licence applies to the flow owner, or use a Process licence; approvers themselves do not need Premium. One shared account serving many users is not compliant." } });
+function formIndex(id) { for (var i = 0; i < SCENARIOS.length; i++) if (SCENARIOS[i].form === id) return i; return -1; }
+function portalLink(form) { return PORTAL_URL + "#" + state.lang + (form ? "-" + form : ""); }
+function portalHtml() {
+  var L = state.lang, p = PT[L], html = '<section id="portal" aria-labelledby="portal-title"><div class="sec-head"><h2 id="portal-title">' + esc(p.title) + '</h2><p>' + esc(p.sub) + '</p></div><div class="portal-grid">';
+  PORTAL_ORDER.forEach(function (id) {
+    var i = formIndex(id), s = SCENARIOS[i], seen = {}, chips = "";
+    s.steps.forEach(function (st) { [st.tool].concat(st.also || []).forEach(function (x) { if (seen[x]) return; seen[x] = true; chips += '<span style="--c:' + byId[x].color + '"><i></i>' + esc(nodeName(byId[x])) + '</span>'; }); });
+    html += '<article class="portal-card"><h3>' + esc(s[L].title) + '</h3><p>' + esc(s[L].sub) + '</p><div class="portal-tools ltr">' + chips + '</div>' +
+      '<div class="portal-acts"><button type="button" class="btn primary" data-form="' + id + '">' + esc(p.show) + '</button><a class="btn" href="' + portalLink(id) + '">' + esc(id === "guide" ? p.openHub : p.open) + '</a></div></article>';
+  });
+  html += '</div></section><section><div class="sec-head"><h2>' + esc(p.buildTitle) + '</h2><p>' + esc(p.buildSub) + '</p></div><ol class="start">';
+  BUILD.forEach(function (b, i) { html += '<li class="benefit-card"><div class="b-num">' + (i + 1) + '</div><h3>' + esc(b[L].t) + '</h3><p>' + esc(b[L].d) + '</p></li>'; });
+  return html + '</ol><p class="portal-lic">' + esc(p.lic) + '</p></section>';
+}
+function pairHtml() {
+  var p = PT[state.lang];
+  return '<nav class="pair" aria-label="' + esc(p.pair) + '"><a href="' + portalLink("") + '"><b>' + esc(p.front) + '</b><span>' + esc(p.frontSub) + '</span></a><span class="pair-mid" aria-hidden="true">⇄</span>' +
+    '<span class="pair-here" aria-current="page"><b>' + esc(p.back) + '</b><span>' + esc(p.backSub) + ' · ' + esc(p.here) + '</span></span></nav>';
+}
+function openForm(id, scroll) {
+  var i = formIndex(id); if (i < 0) return;
+  stopPlay(); state.scenario = i; state.step = 0;
+  document.querySelectorAll("[data-scenario]").forEach(function (b) { b.setAttribute("aria-pressed", +b.getAttribute("data-scenario") === i ? "true" : "false"); });
+  activateScenario(scroll);
+}
+
 /* ================= App ================= */
 var byId = {};
 NODES.forEach(function (n) { byId[n.id] = n; });
@@ -1009,9 +1161,10 @@ function render() {
     '<span class="sc-scroll-hint">' + (L === "ar" ? "اسحب لتشوف باقي السيناريوهات ←" : "Swipe to see all scenarios →") + '</span>' +
     '<div class="sc-tabs" role="group" aria-labelledby="sc-picker-title">';
   SCENARIOS.forEach(function (s, i) {
+    if (s.portal) return;
     html += '<button type="button" data-scenario="' + i + '" aria-pressed="' + (state.scenario === i) + '">' + esc(s[L].title) + '</button>';
   });
-  html += '</div></div>';
+  html += '</div><a class="sc-jump" href="#portal" id="sc-jump">' + esc(PT[L].jump) + ' ↓</a></div>';
 
   html += '<div class="map-grid"><div class="map-card" id="map-card"><div class="sc-bar" id="sc-bar"></div><div class="filters" role="group">';
   ["all", "engine", "app"].forEach(function (f) {
@@ -1055,6 +1208,9 @@ function render() {
 
   /* Scenario steps (the picker itself sits directly above the map) */
   html += '<section aria-labelledby="sc-picker-title"><div class="sc-card" id="scenario-card"></div></section>';
+
+  /* Behind each form of the request portal, and how to build it */
+  html += portalHtml();
 
   /* Building analogy */
   html += '<section><div class="sec-head"><h2>' + esc(t.buildingTitle) + '</h2><p>' + esc(t.buildingSub) + '</p></div><div class="building">';
@@ -1104,6 +1260,7 @@ function render() {
   html += '</ol></section>';
 
   document.getElementById("app").innerHTML = html;
+  document.getElementById("pair").innerHTML = pairHtml();
   bindMap(); renderDetail(); renderScenario();
 }
 
@@ -1263,6 +1420,13 @@ function selectNode(id, scroll) {
 }
 
 function bindMap() {
+  document.querySelectorAll("[data-form]").forEach(function (el) {
+    el.addEventListener("click", function () { openForm(el.getAttribute("data-form"), true); });
+  });
+  document.getElementById("sc-jump").addEventListener("click", function (e) {
+    e.preventDefault(); /* the hash holds the language */
+    document.getElementById("portal").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
   document.querySelectorAll(".node").forEach(function (el) {
     el.addEventListener("click", function () { selectNode(el.getAttribute("data-node"), false); });
   });
@@ -1291,7 +1455,8 @@ function bindMap() {
 function renderScenario() {
   var L = state.lang, t = UI[L], s = SCENARIOS[state.scenario];
   var html = '<h3>' + esc(s[L].title) + '</h3><p class="sc-sub">' + esc(s[L].sub) + '</p>' +
-    '<div class="sc-show-row"><button type="button" class="btn primary" id="sc-show-map">' + esc(t.showOnMap) + '</button></div>' +
+    '<div class="sc-show-row"><button type="button" class="btn primary" id="sc-show-map">' + esc(t.showOnMap) + '</button>' +
+    (s.form ? '<a class="btn" href="' + portalLink(s.form) + '">' + esc(s.form === "guide" ? PT[L].openHub : PT[L].open) + '</a>' : '') + '</div>' +
     '<div class="steps" role="list">';
   s.steps.forEach(function (st, i) {
     var tool = byId[st.tool];
@@ -1420,8 +1585,14 @@ document.getElementById("lang-en").addEventListener("change", function () { setL
 /* Phones use their own map layout: redraw when crossing the breakpoint */
 if (smallMQ.addEventListener) smallMQ.addEventListener("change", function () { stopPlay(); render(); });
 
-if (location.hash === "#en") setLang("en", false);
-else render();
+/* #en, #ar, or a form from the request portal: #en-expense */
+function fromHash(first) {
+  var m = /^#(ar|en)(?:-([a-z]+))?$/.exec(location.hash);
+  if (m && m[1] !== state.lang) setLang(m[1], false); else if (first) render();
+  if (m && m[2]) openForm(m[2], true);
+}
+fromHash(true);
+window.addEventListener("hashchange", function () { fromHash(false); });
 </script>
 </body>
 </html>
