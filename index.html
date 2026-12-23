@@ -14,6 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Dynamics 365 في القلب — خريطة Microsoft 365 وPower Platform">
 <meta name="twitter:image" content="https://shadyaamer.github.io/microsoft-ecosystem-mindmap/cover.jpg">
+<meta name="author" content="Shady Amer | شادي عامر">
 <title>Dynamics 365 في القلب — خريطة Microsoft 365 وPower Platform | شادي عامر</title>
 <meta name="description" content="خريطة تفاعلية ثنائية اللغة: Dynamics 365 في قلب العمليات، وحوله طبقة الأساس المشترك وأدوات Power Platform وCopilot Studio وClaude AI وتطبيقات Microsoft 365، وفوائد الربط بينها. A bilingual interactive map with Dynamics 365 at the heart of operations, surrounded by the shared foundation, Power Platform, Copilot Studio, Claude AI and Microsoft 365. By Shady Amer.">
 <!-- Single self-contained file: no external fonts, images, or scripts, so it
@@ -65,7 +66,8 @@
   .brand{display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:#fff;
     border-radius:999px;padding:7px 20px 7px 14px;font-weight:700;box-shadow:var(--shadow)}
   body:has(#lang-en:checked) .brand{padding:7px 14px 7px 20px}
-  .brand .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--gold),#e07b1f);
+  footer .f-brand small{font-weight:500;color:var(--muted)}
+  .brand .mark,.f-brand .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--gold),#e07b1f);
     display:grid;place-items:center;color:#23160a;font-size:.95rem;font-weight:800}
   .brand small{font-weight:500;opacity:.85}
   h1{font-size:clamp(1.45rem,4.2vw,2.6rem);line-height:1.35;margin:12px 0 2px;font-weight:800}
@@ -284,7 +286,11 @@
   .warnings li span{color:var(--muted);font-size:.94rem}
 
   footer{margin-top:52px;text-align:center;color:var(--muted)}
-  footer .f-brand{font-weight:800;color:var(--ink);font-size:1.05rem}
+  a.brand{text-decoration:none}
+  a.brand:hover{box-shadow:0 0 0 2px var(--gold)}
+  .f-brand a{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;color:inherit;text-decoration:none}
+  .f-brand em{font-style:normal;font-weight:600;font-size:.85rem;border:1.5px solid currentColor;border-radius:999px;padding:1px 12px;direction:ltr}
+  footer .f-brand{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;color:var(--ink);font-size:1.05rem}
   footer p{margin:4px 0;font-size:.92rem}
 
   /* ---------- Pair with the request portal (front end) ---------- */
@@ -412,9 +418,9 @@
 <div class="wrap">
 
   <header class="hero">
-    <div class="brand"><span class="mark">ش</span>
-      <span>شادي عامر <small>|</small> <small class="ltr">Shady Amer</small></span>
-    </div>
+    <a class="brand" href="https://www.linkedin.com/in/shady-aamer" target="_blank" rel="noopener me"><span class="mark">ش</span>
+      <span class="only-ar"><small>إعداد وتصميم</small> شادي عامر</span><span class="only-en"><small>Created and designed by</small> Shady Amer</span>
+    </a>
     <h1>
       <span class="only-ar"><span class="hl ltr">Dynamics 365</span> في القلب… وكل الأدوات حوله</span>
       <span class="only-en"><span class="hl">Dynamics 365</span> at the Heart, Every Tool Around It</span>
@@ -523,7 +529,7 @@
   </div>
 
   <footer>
-    <p class="f-brand">شادي عامر | <span class="ltr">Shady Amer</span></p>
+    <p class="f-brand"><a href="https://www.linkedin.com/in/shady-aamer" target="_blank" rel="noopener me"><span class="mark" aria-hidden="true">ش</span><span class="only-ar"><small>إعداد وتصميم</small> شادي عامر</span><span class="only-en"><small>Created and designed by</small> Shady Amer</span><em>LinkedIn ↗</em></a></p>
     <p>
       <span class="only-ar">خريطة تعليمية تفاعلية — الخطوط توضح مسارات ربط شائعة قد تختلف من شركة إلى أخرى، والأسماء التجارية ملك لأصحابها.</span>
       <span class="only-en">An interactive educational map — lines show common integration routes and can differ between companies; all product names belong to their owners.</span>
