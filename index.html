@@ -74,6 +74,10 @@
   .tagline{font-size:clamp(1.05rem,2.6vw,1.3rem);font-weight:700;color:var(--muted);margin:0 0 8px}
   .sub{max-width:820px;margin:0 auto;color:var(--muted);font-size:clamp(.98rem,2.3vw,1.1rem)}
   .sub b{color:var(--ink)}
+  .lang-float{position:fixed;z-index:50;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));min-height:46px;padding:8px 20px;border-radius:999px;border:2px solid var(--gold);background:#0d2a54;color:#fff;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(13,42,84,.35)}
+  .lang-float[hidden]{display:none}
+  @media screen{html.js body{padding-bottom:64px}}
+  .lang-float:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
   .langtoggle{display:inline-flex;background:var(--surface);border:1px solid var(--line);
     border-radius:999px;padding:4px;margin-top:8px;box-shadow:var(--shadow)}
   .langtoggle label{position:relative;padding:7px 22px;border-radius:999px;font-weight:700;cursor:pointer;
@@ -399,7 +403,7 @@
     .map .flow-line{animation:none}
   }
   @media print{
-    .langtoggle,.filters,.sc-controls,.sc-picker,.sc-bar,.hint{display:none}
+    .lang-float,.langtoggle,.filters,.sc-controls,.sc-picker,.sc-bar,.hint{display:none}
     .detail{position:static}
   }
 </style>
@@ -429,6 +433,8 @@
     </div>
     <div id="pair"></div>
   </header>
+
+  <button type="button" class="lang-float" id="lang-float" hidden></button>
 
   <!-- Interactive app (rendered by JavaScript) -->
   <main class="app" id="app"></main>
@@ -1149,6 +1155,9 @@ function render() {
   var L = state.lang, t = UI[L];
   document.documentElement.lang = L;
   document.documentElement.dir = L === "ar" ? "rtl" : "ltr";
+  document.title = L === "ar" ? "Dynamics 365 في القلب — خريطة Microsoft 365 وPower Platform | شادي عامر" : "Dynamics 365 at the Heart — Microsoft 365 and Power Platform map | Shady Amer";
+  var fl = document.getElementById("lang-float");
+  fl.textContent = L === "ar" ? "English" : "العربية"; fl.lang = L === "ar" ? "en" : "ar";
   var html = "";
 
   /* Map + detail */
@@ -1507,12 +1516,14 @@ function activateScenario(scroll) {
   state.selected = SCENARIOS[state.scenario].steps[state.step].tool;
   renderDetail();
   renderScenario();
+  syncHash();
   if (scroll) scrollToMap();
 }
 function exitScenario() {
   state.scenarioMode = false;
   stopPlay();
   renderScenario();
+  syncHash();
 }
 function renderScenarioBar() {
   var L = state.lang, t = UI[L], s = SCENARIOS[state.scenario];
@@ -1577,10 +1588,48 @@ function setLang(lang, updateHash) {
   state.lang = lang;
   document.getElementById(lang === "en" ? "lang-en" : "lang-ar").checked = true;
   render();
-  if (updateHash && history.replaceState) history.replaceState(null, "", "#" + lang);
+  if (updateHash) syncHash();
 }
-document.getElementById("lang-ar").addEventListener("change", function () { setLang("ar", true); });
-document.getElementById("lang-en").addEventListener("change", function () { setLang("en", true); });
+/* The address always names the language and the place: #en, #en-expense, #en-licences */
+var SECTIONS = ["portal", "build", "licences"];
+function hashPlace() {
+  var m = /^#(?:(?:ar|en)-)?([a-z]+)$/.exec(location.hash);
+  return m && SECTIONS.indexOf(m[1]) >= 0 ? m[1] : "";
+}
+function syncHash(place) {
+  var form = state.scenarioMode ? SCENARIOS[state.scenario].form : "";
+  if (history.replaceState) history.replaceState(null, "", "#" + state.lang + (place || form ? "-" + (place || form) : ""));
+}
+function goTo(id) {
+  var go = function () { document.getElementById(id).scrollIntoView({ behavior: "instant", block: "start" }); };
+  go(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { requestAnimationFrame(go); });
+}
+/* Switch at the top of the page: return to the section or scenario that was open */
+function switchTop(lang) {
+  var place = hashPlace();
+  setLang(lang, false); syncHash(place);
+  if (place) goTo(place); else if (state.scenarioMode) scrollToMap();
+}
+document.getElementById("lang-ar").addEventListener("change", function () { switchTop("ar"); });
+document.getElementById("lang-en").addEventListener("change", function () { switchTop("en"); });
+
+/* Floating switch: change the language without moving from the current spot */
+(function () {
+  var btn = document.getElementById("lang-float"), top = document.querySelector(".langtoggle");
+  function spots() { return document.querySelectorAll("#app h2, #app h3, #app article, #app li, #app .step, #app .map-card, #app .sc-picker, #detail p"); }
+  btn.addEventListener("click", function () {
+    var list = spots(), line = innerHeight * 0.3, best = 0, gap = 1e9, y = 0, place = hashPlace();
+    for (var i = 0; i < list.length; i++) {
+      var t = list[i].getBoundingClientRect().top;
+      if (Math.abs(t - line) < gap) { gap = Math.abs(t - line); best = i; y = t; }
+    }
+    setLang(state.lang === "ar" ? "en" : "ar", false); syncHash(place);
+    var el = spots()[best];
+    if (el) window.scrollBy({ top: el.getBoundingClientRect().top - y, behavior: "instant" });
+  });
+  function show() { btn.hidden = top.getBoundingClientRect().bottom > 0; }
+  addEventListener("scroll", show, { passive: true }); addEventListener("resize", show); show();
+})();
 
 /* Phones use their own map layout: redraw when crossing the breakpoint */
 if (smallMQ.addEventListener) smallMQ.addEventListener("change", function () { stopPlay(); render(); });
@@ -1589,9 +1638,8 @@ if (smallMQ.addEventListener) smallMQ.addEventListener("change", function () { s
 function fromHash(first) {
   var m = /^#(ar|en)(?:-([a-z]+))?$/.exec(location.hash);
   if (m && m[1] !== state.lang) setLang(m[1], false); else if (first) render();
-  if (m && (m[2] === "build" || m[2] === "licences")) {
-    var go = function () { document.getElementById(m[2]).scrollIntoView({ behavior: "instant", block: "start" }); };
-    go(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { requestAnimationFrame(go); });
+  if (m && SECTIONS.indexOf(m[2]) >= 0) {
+    goTo(m[2]);
   } else if (m && m[2]) openForm(m[2], true);
 }
 fromHash(true);
