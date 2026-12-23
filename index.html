@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://shadyaamer.github.io/microsoft-ecosystem-mindmap/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Dynamics 365 في القلب — خريطة Microsoft 365 وPower Platform | شادي عامر">
-<meta property="og:description" content="خريطة تفاعلية بالعربي والإنجليزي: Dynamics 365 في قلب العمليات، وحوله Power Platform وتطبيقات Microsoft 365 و٥ سيناريوهات عملية خطوة بخطوة.">
+<meta property="og:description" content="خريطة تفاعلية بالعربي والإنجليزي: Dynamics 365 في قلب العمليات، وحوله Power Platform وتطبيقات Microsoft 365 وسيناريوهات عملية خطوة بخطوة.">
 <meta property="og:url" content="https://shadyaamer.github.io/microsoft-ecosystem-mindmap/">
 <meta property="og:image" content="https://shadyaamer.github.io/microsoft-ecosystem-mindmap/cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -416,7 +416,7 @@
       <span class="only-en"><span class="hl">Dynamics 365</span> at the Heart, Every Tool Around It</span>
     </h1>
     <p class="tagline">
-      <span class="only-ar">قلب العمليات اللي بتخدمه Power Platform وتطبيقات Microsoft 365</span>
+      <span class="only-ar">قلب العمليات اللي بتخدمه Power Platform وتطبيقات Microsoft 365</span>
       <span class="only-en">The heart of operations, served by Power Platform and Microsoft 365</span>
     </p>
     <p class="sub">
@@ -1095,7 +1095,7 @@ function portalHtml() {
     html += '<article class="portal-card"><h3>' + esc(s[L].title) + '</h3><p>' + esc(s[L].sub) + '</p><div class="portal-tools ltr">' + chips + '</div>' +
       '<div class="portal-acts"><button type="button" class="btn primary" data-form="' + id + '">' + esc(p.show) + '</button><a class="btn" href="' + portalLink(id) + '">' + esc(id === "guide" ? p.openHub : p.open) + '</a></div></article>';
   });
-  html += '</div></section><section><div class="sec-head"><h2>' + esc(p.buildTitle) + '</h2><p>' + esc(p.buildSub) + '</p></div><ol class="start">';
+  html += '</div></section><section id="build"><div class="sec-head"><h2>' + esc(p.buildTitle) + '</h2><p>' + esc(p.buildSub) + '</p></div><ol class="start">';
   BUILD.forEach(function (b, i) { html += '<li class="benefit-card"><div class="b-num">' + (i + 1) + '</div><h3>' + esc(b[L].t) + '</h3><p>' + esc(b[L].d) + '</p></li>'; });
   return html + '</ol><p class="portal-lic">' + esc(p.lic) + '</p></section>';
 }
@@ -1246,7 +1246,7 @@ function render() {
   html += '</div></section>';
 
   /* Warnings */
-  html += '<section><div class="warnings"><h2>' + esc(t.warnTitle) + '</h2><p class="w-sub">' + esc(t.warnSub) + '</p><ul>';
+  html += '<section id="licences"><div class="warnings"><h2>' + esc(t.warnTitle) + '</h2><p class="w-sub">' + esc(t.warnSub) + '</p><ul>';
   WARNINGS.forEach(function (w) {
     html += '<li><b>' + esc(w[L].t) + '</b><span>' + esc(w[L].d) + '</span></li>';
   });
@@ -1589,7 +1589,10 @@ if (smallMQ.addEventListener) smallMQ.addEventListener("change", function () { s
 function fromHash(first) {
   var m = /^#(ar|en)(?:-([a-z]+))?$/.exec(location.hash);
   if (m && m[1] !== state.lang) setLang(m[1], false); else if (first) render();
-  if (m && m[2]) openForm(m[2], true);
+  if (m && (m[2] === "build" || m[2] === "licences")) {
+    var go = function () { document.getElementById(m[2]).scrollIntoView({ behavior: "instant", block: "start" }); };
+    go(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { requestAnimationFrame(go); });
+  } else if (m && m[2]) openForm(m[2], true);
 }
 fromHash(true);
 window.addEventListener("hashchange", function () { fromHash(false); });
